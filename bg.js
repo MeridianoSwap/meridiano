@@ -76,8 +76,10 @@ function setTip(c){
   tip.innerHTML='<div class="h">'+im+'<div><b>'+esc(d.n)+'</b><span class="sy">'+esc(d.s)+'</span></div><span class="rk">#'+esc(d.r)+'</span></div><div class="pr">'+fmt(d.p)+'</div><div class="ch '+(up?'up':'dn')+'">'+(up?'\u25B2 ':'\u25BC ')+(d.ch==null?'\u2013':Math.abs(d.ch).toFixed(2)+'%')+' <span class="u">24h</span></div>'+spark(d.sp,up)+'<div class="lb"><span>'+esc(rel(-24,'hour'))+'</span><span>'+esc(rel(0,'second'))+'</span></div>';
   tip.classList.add('on')}
 /* avoid the main panel (tabs + card) */
-function mainRect(){var c=document.getElementById('bridgeCard');if(!c)return null;var r=c.getBoundingClientRect(),t=document.querySelector('.tabs'),tr=t?t.getBoundingClientRect():null;
+function mainRect(){var c=document.getElementById('bridgeCard');if(!c)return null;var r=c.getBoundingClientRect(),t=document.querySelector('.tabs'),tr=t?t.getBoundingClientRect():null;if(tr&&!(tr.width>0&&tr.height>0))tr=null;
+  if(!(r.width>0&&r.height>0))return null;
   return {left:r.left,right:r.right,top:tr?Math.min(tr.top,r.top):r.top,bottom:r.bottom}}
+function inMain(x,y){var m=mainRect();return !!m&&x>=m.left&&x<=m.right&&y>=m.top&&y<=m.bottom}
 function place(c,tw,th,rr){
   var cr=mainRect(),M=10;
   function clampX(x){return Math.max(8,Math.min(W-tw-8,x))}function clampY(y){return Math.max(8,Math.min(H-th-8,y))}
@@ -96,7 +98,9 @@ function frame(t){
   var dt=Math.min(.05,(t-last)/1000||0);last=t;var d=dark(),dm=d?1.2:1,best=null,bd=1e9,k,c,dx,dy,dist;
   cx.clearRect(0,0,W,H);
   for(k=0;k<coins.length;k++){coins[k].po=-S*PAR[coins[k].L]}
+  var mr=mainRect();if(mr&&mx>=mr.left&&mx<=mr.right&&my>=mr.top&&my<=mr.bottom)mx=my=-9999;
   for(k=0;k<coins.length;k++){c=coins[k];if(!c.sharp||fs<.15)continue;
+    if(mr&&c.x>mr.left&&c.x<mr.right&&c.y+c.po>mr.top&&c.y+c.po<mr.bottom)continue;
     dx=c.x-mx;dy=c.y+c.po-my;dist=Math.sqrt(dx*dx+dy*dy);var hit=c.s*.9+12;if(dist<hit&&dist<bd){bd=dist;best=c}}
   if(best!==active){active=best;setTip(active)}
   /* ripple rings (under the coins): thin lines that leave the hovered coin's edge and fade out */
@@ -130,11 +134,14 @@ function covered(el){
     if(a(cs.backgroundColor)>.05||cs.backgroundImage!=='none'||(cs.backdropFilter&&cs.backdropFilter!=='none'))return true;
     if(cs.position==='fixed'&&n.tagName!=='CANVAS')return true}
   return false}
-var raf=0,lx=0,ly=0,ltarget=null;
-function pm(e){if(e.pointerType==='touch')return;lx=e.clientX;ly=e.clientY;ltarget=e.target;mx=lx;my=ly;
-  if(!raf)raf=requestAnimationFrame(function(){raf=0;if(ltarget&&covered(ltarget)){mx=my=-9999}})}
+var raf=0,lx=0,ly=0,ltarget=null,lcov=false;
+function pm(e){if(e.pointerType==='touch')return;lx=e.clientX;ly=e.clientY;
+  if(e.target!==ltarget){ltarget=e.target;lcov=covered(ltarget)}
+  /* over the main card (or any furniture): the coins behind it must not react at all */
+  if(lcov||inMain(lx,ly)){mx=my=-9999;return}
+  mx=lx;my=ly}
 addEventListener('pointermove',pm,{passive:true});
-addEventListener('scroll',function(){if(mx<-999)return;if(!raf)raf=requestAnimationFrame(function(){raf=0;var el=document.elementFromPoint(lx,ly);if(el&&covered(el))mx=my=-9999})},{passive:true});
+addEventListener('scroll',function(){if(mx<-999)return;if(!raf)raf=requestAnimationFrame(function(){raf=0;var el=document.elementFromPoint(lx,ly);if(inMain(lx,ly)||(el&&covered(el)))mx=my=-9999})},{passive:true});
 document.addEventListener('pointerleave',function(){mx=my=-9999});addEventListener('blur',function(){mx=my=-9999});
 addEventListener('resize',function(){if(data.length)build()});
 getData(function(d){data=d;build();if(!running){running=true;requestAnimationFrame(frame)}});
