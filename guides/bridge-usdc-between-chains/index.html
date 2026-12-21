@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>if(location.hostname==='www.meridianoswap.com')location.replace('https://meridianoswap.com'+location.pathname+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to bridge USDC between chains with Meridiano | Meridiano</title>
+<meta name="description" content="Step by step: connect your wallet, pick networks, choose Standard or Fast, review every cost and sign. Native USDC on 13 networks, no wrapped tokens.">
+<link rel="canonical" href="https://meridianoswap.com/guides/bridge-usdc-between-chains/">
+<link rel="alternate" hreflang="en" href="https://meridianoswap.com/guides/bridge-usdc-between-chains/">
+<link rel="alternate" hreflang="es" href="https://meridianoswap.com/es/guias/enviar-usdc-entre-redes/">
+<link rel="alternate" hreflang="x-default" href="https://meridianoswap.com/guides/bridge-usdc-between-chains/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Meridiano Swap">
+<meta property="og:title" content="How to bridge USDC between chains with Meridiano">
+<meta property="og:description" content="Step by step: connect your wallet, pick networks, choose Standard or Fast, review every cost and sign. Native USDC on 13 networks, no wrapped tokens.">
+<meta property="og:url" content="https://meridianoswap.com/guides/bridge-usdc-between-chains/">
+<meta property="og:image" content="https://meridianoswap.com/logos/og-image-v2.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to bridge USDC between chains with Meridiano">
+<meta name="twitter:description" content="Step by step: connect your wallet, pick networks, choose Standard or Fast, review every cost and sign. Native USDC on 13 networks, no wrapped tokens.">
+<meta name="twitter:image" content="https://meridianoswap.com/logos/og-image-v2.png">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" href="/logos/favicon.ico" sizes="48x48 32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="/logos/icon-192.png">
+<link rel="apple-touch-icon" href="/logos/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.7;color:#1b1633;background:#F8F5FF}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(620px 520px at 6% 18%,rgba(190,160,255,.5),transparent 70%),radial-gradient(560px 480px at 96% 24%,rgba(255,170,225,.38),transparent 70%),radial-gradient(520px 420px at 84% 2%,rgba(120,225,200,.34),transparent 70%),radial-gradient(560px 460px at 14% 76%,rgba(110,150,255,.26),transparent 70%)}
+a{color:#5B3FE0;text-underline-offset:3px}a:hover{color:#3F2AA8}
+.top{border-bottom:1px solid #e9e1f8;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
+.top .in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#1b1633;font-weight:700;letter-spacing:0;font-size:15px}
+.brand svg{transform-origin:50% 50%}.brand:hover svg,.brand:focus-visible svg{animation:bj .65s ease-in-out}@keyframes bj{0%{transform:rotate(0) scale(1)}12%{transform:rotate(-18deg) scale(1.18)}28%{transform:rotate(15deg) scale(1.16)}44%{transform:rotate(-10deg) scale(1.12)}60%{transform:rotate(6deg) scale(1.08)}78%{transform:rotate(-3deg) scale(1.04)}100%{transform:rotate(0) scale(1)}}@media(prefers-reduced-motion:reduce){.brand:hover svg{animation:none}}
+.ch{display:inline-block;transform-origin:50% 70%}@keyframes ch-jig{0%,100%{transform:rotate(0) translateY(0)}18%{transform:rotate(-16deg) translateY(-3px)}38%{transform:rotate(13deg) translateY(1px)}58%{transform:rotate(-9deg) translateY(-1px)}78%{transform:rotate(4deg)}}.sc-out .ch,.sc-in .ch{animation:ch-jig .65s ease-in-out both;animation-delay:calc(var(--i) * 38ms)}@media (prefers-reduced-motion:reduce){.sc-out .ch,.sc-in .ch{animation:none}}
+.bname{display:inline-block;clip-path:inset(-12px -48px -12px 0)}.bni{display:inline-block;will-change:transform}@keyframes bni-out{0%{transform:translateX(0)}28%{transform:translateX(18px)}100%{transform:translateX(-112%)}}@keyframes bni-in{0%{transform:translateX(-112%)}68%{transform:translateX(10px)}100%{transform:translateX(0)}}.sc-out .bni{animation:bni-out .8s cubic-bezier(.3,0,.2,1) forwards}.sc-in .bni{animation:bni-in .7s cubic-bezier(.3,0,.2,1) both}@media(prefers-reduced-motion:reduce){.sc-out .bni{animation:none;transform:translateX(-112%)}.sc-in .bni{animation:none}}
+.btn{display:inline-block;background:#1b1633;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 18px;border-radius:12px;line-height:1.2}
+.btn:hover{background:#5B3FE0;color:#fff}
+main{max-width:740px;margin:0 auto;padding:44px 20px 24px}
+.crumbs{font-size:14px;color:#6b6585;margin:0 0 18px}.crumbs a{color:#6b6585}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:0;margin:0 0 18px;font-weight:700}
+.lead{font-size:19.5px;color:#3d3757;margin:0 0 8px}
+.meta{font-size:13.5px;color:#6b6585;margin:0 0 30px}
+h2{font-size:25px;line-height:1.25;letter-spacing:0;margin:40px 0 12px;font-weight:700}
+h3{font-size:19px;margin:26px 0 8px}
+p,ul,ol{margin:0 0 16px}li{margin:0 0 8px}
+.cta{margin:42px 0 8px;padding:24px;border:1px solid #e4daf7;border-radius:20px;background:#faf7ff}
+.cta p{margin:0 0 14px;font-weight:600;font-size:19px}
+details{border-top:1px solid #e9e1f8;padding:14px 0}details:last-of-type{border-bottom:1px solid #e9e1f8}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::after{content:"+";color:#5B3FE0;font-weight:700}details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:#3d3757}
+.rel{margin-top:36px;font-size:16px}.rel ul{padding-left:20px}
+footer{max-width:740px;margin:30px auto 0;padding:26px 20px 60px;border-top:1px solid #e9e1f8;font-size:13.5px;color:#6b6585;line-height:1.6}
+footer p{margin:0 0 10px}
+@media(max-width:600px){body{font-size:16.5px}main{padding-top:30px}h2{font-size:22px}}*,*::before,*::after{letter-spacing:0!important}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to bridge USDC between chains with Meridiano","description":"Step by step: connect your wallet, pick networks, choose Standard or Fast, review every cost and sign. Native USDC on 13 networks, no wrapped tokens.","datePublished":"2026-12-08","dateModified":"2026-12-13","inLanguage":"en","mainEntityOfPage":"https://meridianoswap.com/guides/bridge-usdc-between-chains/","image":"https://meridianoswap.com/logos/og-image-v2.png","author":{"@type":"Organization","name":"Meridiano","url":"https://meridianoswap.com/"},"publisher":{"@type":"Organization","name":"Meridiano","url":"https://meridianoswap.com/","logo":{"@type":"ImageObject","url":"https://meridianoswap.com/logos/icon-512.png"}}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Meridiano","item":"https://meridianoswap.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://meridianoswap.com/guides/"},{"@type":"ListItem","position":3,"name":"How to bridge USDC between chains","item":"https://meridianoswap.com/guides/bridge-usdc-between-chains/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which networks can I bridge USDC between?","acceptedAnswer":{"@type":"Answer","text":"Thirteen networks with native USDC, including Ethereum, Solana, Base, Arbitrum, OP Mainnet, Avalanche, Polygon PoS, Linea, Unichain, Sonic, World Chain, Sei and Codex. The list follows Circle’s published one."}},{"@type":"Question","name":"Do I need gas on both networks?","acceptedAnswer":{"@type":"Answer","text":"You need the native token of any network where you sign a transaction. Your wallet estimates the gas before you confirm."}},{"@type":"Question","name":"Does the recipient get the full amount?","acceptedAnswer":{"@type":"Answer","text":"Yes for USDC transfers: the Meridiano fee is added on top of the amount, so the recipient receives exactly what you entered."}},{"@type":"Question","name":"Can I bridge USDC straight to an exchange?","acceptedAnswer":{"@type":"Answer","text":"Yes, if the exchange supports native USDC deposits on the destination network and you paste the deposit address that matches that network. Check it first, and consider sending a small test amount."}},{"@type":"Question","name":"How long does a USDC transfer take?","acceptedAnswer":{"@type":"Answer","text":"Fast transfers are much quicker than Standard. Standard waits for the source network to finalise, so it varies by network. The interface shows an estimate before you sign."}},{"@type":"Question","name":"Should I send a test amount first?","acceptedAnswer":{"@type":"Answer","text":"It is a sensible habit for a new address, a new network or a large amount. The extra gas is small compared with the cost of a mistake."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="/" aria-label="Meridiano"><svg width="26" height="26" viewBox="-1 -1 28 28" fill="none" aria-hidden="true"><defs><linearGradient id="mlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FC9A5"/><stop offset=".5" stop-color="#4F7BF0"/><stop offset="1" stop-color="#B57CF5"/></linearGradient></defs><circle cx="13" cy="13" r="11" stroke="url(#mlg)" stroke-width="2.6"/><path d="M13 2c-4 3-5.5 7-5.5 11S9 21 13 24c4-3 5.5-7 5.5-11S17 5 13 2Z" stroke="#1b1633" stroke-width="2.4"/></svg><span class="bname"><span class="bni" aria-hidden="true"><span class="ch" style="--i:0">M</span><span class="ch" style="--i:1">E</span><span class="ch" style="--i:2">R</span><span class="ch" style="--i:3">I</span><span class="ch" style="--i:4">D</span><span class="ch" style="--i:5">I</span><span class="ch" style="--i:6">A</span><span class="ch" style="--i:7">N</span><span class="ch" style="--i:8">O</span></span></span></a><a class="btn" href="/">Open Meridiano</a></div></header>
+<main>
+<p class="crumbs"><a href="/">Home</a> › <a href="/guides/">Guides</a></p>
+<article>
+<h1>How to bridge USDC between chains</h1>
+<p class="lead">This guide walks through a native USDC transfer on Meridiano, from connecting your wallet to receiving the funds on the other network. You sign every transaction yourself; Meridiano never holds your funds.</p>
+<p class="meta">Published 2026-12-08 · Updated 2026-12-13 · <a href="/es/guias/enviar-usdc-entre-redes/" hreflang="es" lang="es">Español</a></p>
+
+<h2>Before you start</h2>
+<ul>
+<li>A wallet that supports the source network (for example MetaMask or Rabby for EVM networks, or a Solana wallet for Solana).</li>
+<li>USDC on the source network, plus a little of that network’s native token to pay gas.</li>
+<li>The destination address. By default it is your own address; double-check it if you change it.</li>
+</ul>
+
+<h2>Step by step</h2>
+<ol>
+<li><strong>Open the bridge</strong> at <a href="/">meridianoswap.com</a> and connect your wallet.</li>
+<li><strong>Pick the networks.</strong> Choose where the USDC is now (From) and where you want it (To). Meridiano supports 13 networks with native USDC, including Ethereum, Solana, Base, Arbitrum, OP Mainnet, Avalanche and Polygon PoS.</li>
+<li><strong>Enter the amount.</strong> You can use the 25%, 50%, 75% and Max shortcuts once your balance is detected.</li>
+<li><strong>Choose Standard or Fast.</strong> Standard waits for source-network confirmations and currently has no protocol fee. Fast gets Circle’s attestation sooner and carries a fee.</li>
+<li><strong>Review the total.</strong> The summary shows the Meridiano fee, the Circle fee for Fast, and the total you sign. The recipient gets the full amount you entered.</li>
+<li><strong>Sign the burn.</strong> Your wallet asks you to approve and sign the transaction that burns the USDC on the source network.</li>
+<li><strong>Wait for Circle’s attestation.</strong> The progress screen shows the status.</li>
+<li><strong>Mint on the destination.</strong> Native USDC is issued to your address on the destination network.</li>
+</ol>
+
+<h2>If something is interrupted</h2>
+<p>If you close the tab after the burn, open the <a href="/#bridgeCard">Find tab</a>, paste the burn transaction hash and finish the transfer. The History tab keeps the transfers you made from the same browser.</p>
+
+<h2>Which gas token you need</h2>
+<p>Every transaction you sign is paid in the native token of the network where you sign it. As a rule of thumb: ETH on Ethereum, Base, OP Mainnet, Arbitrum, Linea, Unichain and World Chain; AVAX on Avalanche; POL on Polygon PoS; SOL on Solana; S on Sonic; SEI on Sei. For any other network, check the native token in your wallet. Plan for gas on both networks, because you sign the burn on the source network and the mint on the destination network.</p>
+
+<h2>How long does a transfer take?</h2>
+<p>It depends on the mode and on the source network. Circle’s documentation lists approximate Standard attestation times of 15 to 19 minutes for Ethereum and for many Ethereum layer-2 networks such as Base, Arbitrum, OP Mainnet, Unichain and World Chain, a few seconds on networks that finalise quickly such as Solana, Avalanche, Polygon PoS, Sonic and Sei, and 6 to 32 hours on Linea. Where Fast Transfer is available, Circle lists attestation in roughly 8 seconds on those layer-2 networks and about 20 seconds on Ethereum. These figures can change, so treat them as orientation, and rely on the estimate the interface shows before you sign and on the progress screen. If you are unsure which mode suits you, read <a href="/guides/cctp-standard-vs-fast/">CCTP Standard vs Fast</a>.</p>
+
+<h2>Addresses: EVM and Solana are different</h2>
+<p>Ethereum and the other EVM networks share the same address format, so your wallet address usually looks the same on all of them. Solana uses a different format. That means you cannot paste an 0x address as the recipient on Solana, or a Solana address as the recipient on an EVM network. If you move USDC between an EVM network and Solana, use a wallet address that belongs to the destination network, and check it character by character before you sign.</p>
+
+<h2>Sending USDC to an exchange</h2>
+<p>If the recipient is a deposit address on an exchange, check first that the exchange accepts native USDC on the destination network you chose. A deposit sent through a network the exchange does not support may be credited late or need manual recovery by their support team. When in doubt, send a small test amount first.</p>
+
+<h2>A short checklist before you confirm</h2>
+<ul>
+<li>The From and To networks are the ones you intended.</li>
+<li>The recipient address is correct and belongs to the destination network.</li>
+<li>You have enough of the native token for gas on both networks.</li>
+<li>You read the total in the summary and the request your wallet shows.</li>
+<li>You keep the page open until the progress screen says the transfer is complete, and you save the burn transaction hash if you plan to leave.</li>
+</ul>
+<p>If you want to understand what happens behind these steps, <a href="/guides/how-usdc-cctp-bridge-works/">how a USDC CCTP bridge works</a> explains the burn, the attestation and the mint.</p>
+
+<h2>Need a different token?</h2>
+<p>The Swap tab converts other tokens to USDC and bridges them in one flow, on the same network or across networks, using routes from LI.FI. You see the route, the fees and the minimum you receive before you sign.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Which networks can I bridge USDC between?</summary><p>Thirteen networks with native USDC, including Ethereum, Solana, Base, Arbitrum, OP Mainnet, Avalanche, Polygon PoS, Linea, Unichain, Sonic, World Chain, Sei and Codex. The list follows Circle’s published one.</p></details><details><summary>Do I need gas on both networks?</summary><p>You need the native token of any network where you sign a transaction. Your wallet estimates the gas before you confirm.</p></details><details><summary>Does the recipient get the full amount?</summary><p>Yes for USDC transfers: the Meridiano fee is added on top of the amount, so the recipient receives exactly what you entered.</p></details><details><summary>Can I bridge USDC straight to an exchange?</summary><p>Yes, if the exchange supports native USDC deposits on the destination network and you paste the deposit address that matches that network. Check it first, and consider sending a small test amount.</p></details><details><summary>How long does a USDC transfer take?</summary><p>Fast transfers are much quicker than Standard. Standard waits for the source network to finalise, so it varies by network. The interface shows an estimate before you sign.</p></details><details><summary>Should I send a test amount first?</summary><p>It is a sensible habit for a new address, a new network or a large amount. The extra gas is small compared with the cost of a mistake.</p></details>
+<div class="cta"><p>Move USDC between networks in a few clicks</p><a class="btn" href="/">Open Meridiano</a></div>
+<div class="rel"><h3>Related guides</h3><ul><li><a href="/guides/how-usdc-cctp-bridge-works/">How a USDC CCTP bridge works</a></li><li><a href="/guides/native-vs-wrapped-usdc/">Native vs wrapped USDC</a></li><li><a href="/guides/cctp-standard-vs-fast/">CCTP Standard vs Fast: which one to choose</a></li><li><a href="/guides/recover-stuck-cctp-transfer/">Closed the tab mid-transfer? How to finish a CCTP transfer</a></li><li><a href="/guides/what-is-a-limit-order/">What is a limit order and when should you use one?</a></li><li><a href="/guides/how-to-place-a-limit-order/">How to place and cancel a limit order on Meridiano</a></li><li><a href="/guides/limit-order-not-filled/">Why a limit order is not filled and what to check</a></li><li><a href="/guides/how-cow-protocol-works/">How CoW Protocol works</a></li></ul></div>
+</article>
+</main>
+<footer><p>Non-custodial: Meridiano never holds your funds. You sign every transaction in your own wallet.</p><p>Independent interface, not affiliated with Circle or LI.FI. Moving crypto assets carries risks, including total loss of funds. These are real funds on mainnet: check every signature in your wallet before confirming. Nothing here is financial advice.</p><p><a href="/terms/">Terms of Use</a> · <a href="/privacy/">Privacy Policy</a></p></footer>
+<script>(function(){var r=document.documentElement,s=0;function u(){var y=window.scrollY||0;if(!s&&y>60){s=1;r.classList.remove('sc-in');r.classList.add('sc-out')}else if(s&&y<20){s=0;r.classList.remove('sc-out');r.classList.add('sc-in')}}window.addEventListener('scroll',u,{passive:true});u()})()</script>
+</body>
+</html>

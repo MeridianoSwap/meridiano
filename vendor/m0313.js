@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.14/_esm/utils/abi/prepareEncodeFunctionData */
+import{AbiFunctionNotFoundError as c}from"../../errors/abi.mjs";import{toFunctionSelector as u}from"../hash/toFunctionSelector.mjs";import{LruMap as p}from"../lru.mjs";import{formatAbiItem as d}from"./formatAbiItem.mjs";import{getAbiItem as b}from"./getAbiItem.mjs";var m="/docs/contract/encodeFunctionData",a=new p(1024);function A(f){let{abi:r,args:s,functionName:n}=f,t=r[0];if(n){let i=b({abi:r,args:s,name:n});if(!i)throw new c(n,{docsPath:m});t=i}if(t.type!=="function")throw new c(void 0,{docsPath:m});let e=d(t),o=a.get(e);return o||(o=u(e),a.set(e,o)),{abi:[t],functionName:o}}export{A as prepareEncodeFunctionData};
+//# sourceMappingURL=prepareEncodeFunctionData.mjs.map

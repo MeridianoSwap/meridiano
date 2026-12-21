@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.14/_esm/utils/errors/getEstimateGasError */
+import{EstimateGasExecutionError as i}from"../../errors/estimateGas.mjs";import{UnknownNodeError as m}from"../../errors/node.mjs";import{getNodeError as s}from"./getNodeError.mjs";function a(r,{docsPath:e,...o}){let n=(()=>{let t=s(r,o);return t instanceof m?r:t})();return new i(n,{docsPath:e,...o})}export{a as getEstimateGasError};
+//# sourceMappingURL=getEstimateGasError.mjs.map

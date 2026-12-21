@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.14/_esm/utils/abi/encodeFunctionData */
+import{encodeAbiParameters as r}from"./encodeAbiParameters.mjs";import{prepareEncodeFunctionData as s}from"./prepareEncodeFunctionData.mjs";function b(n){let{args:o}=n,{abi:c,functionName:u}=n.abi.length===1&&n.functionName?.startsWith("0x")?n:s(n),t=c[0],i=u;if(!("inputs"in t&&t.inputs))return i;let e=r(t.inputs,o??[]);return`${i}${e.slice(2)}`}export{b as encodeFunctionData};
+//# sourceMappingURL=encodeFunctionData.mjs.map

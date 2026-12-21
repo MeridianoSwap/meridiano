@@ -1,0 +1,28 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-1qf/Ip+sz9LOcfwLUe8rkdAMHKtilqrnPNy6soL2YYI=' 'sha256-3k2oUJ0rQxqG3EMJhi9Njh6vVlJDd8rdjwWgwkDl+Eo=' 'sha256-4X8oU//eTnU31VLqwLf74S84ffNeX0GGfcSnOGCkGrA=' 'sha256-5UdWFypuJpHpDUTciPEJsmZT7LKezKgk84zMSuNZkzk=' 'sha256-EEMuxigeCo7rocqEFbIkadEhhvV0HiODpCgdioXFnH8=' 'sha256-IFMxGeNaLEzrbCIndTL9wLKVtKdv5T5Cve0KnQ6hh8M=' 'sha256-JNY5dU7hpVD28Xdq3jceh6bJH53dBgZ0+fupV015zCI=' 'sha256-MFYjgDm2Ha5hNufjV703xGMUqUWB+xevfaDakFsiTQ0=' 'sha256-NjFtsZT6JKa/gw4/8rhT7E8z5CZG/ogSABOJhuCybxo=' 'sha256-PvQ4GsBdNsr3L66dTkHiCGxkzZ0HTRBimBvx4u2DgBM=' 'sha256-XB/swUeEFOtmhzXHr2xTqp6+//66MEFjHglOL47KvBc=' 'sha256-Y97IdOS7FeygTJkcT/5bXN6e9alG/a0SDjzzfQknIPY=' 'sha256-nd0y+3KG9T8qtrXydhF5kcOzlIQTgzVkZ1aQTPyPwVE=' 'sha256-rvu7qJYqzdev51UKdxxVT9/s3uEZxRTm1BTZSaAypZQ='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://li.quest https://api.cow.fi https://files.cow.fi https://open.er-api.com https://api.coingecko.com https://*.publicnode.com https://*.circle.com https://*.walletconnect.com https://*.walletconnect.org wss://*.walletconnect.com wss://*.walletconnect.org https://*.helius-rpc.com https://*.alchemy.com https://*.infura.io https://*.llamarpc.com https://*.drpc.org https://*.arbitrum.io https://*.base.org https://*.optimism.io https://*.unichain.org https://*.linea.build https://*.soniclabs.com https://*.avax.network https://*.avax-test.network https://*.polygon.technology https://*.sei-apis.com https://*.solana.com https://*.worldchain.org https://*.worldcoin.org https://*.lineascan.build; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/logos/*
+  Cache-Control: public, max-age=604800
+
+/fonts/*
+  Cache-Control: public, max-age=2592000
+
+/vendor/*
+  Cache-Control: public, max-age=604800
+
+/i18n/*
+  Cache-Control: public, max-age=86400
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8

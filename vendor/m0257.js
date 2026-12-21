@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.14/_esm/actions/test/sendUnsignedTransaction */
+import{extract as p}from"../../utils/formatters/extract.mjs";import{formatTransactionRequest as q}from"../../utils/formatters/transactionRequest.mjs";async function U(a,s){let{accessList:n,data:r,from:e,gas:o,gasPrice:c,maxFeePerGas:i,maxPriorityFeePerGas:m,nonce:f,to:d,value:h,...u}=s,t=a.chain?.formatters?.transactionRequest?.format,g=(t||q)({...p(u,{format:t}),accessList:n,data:r,from:e,gas:o,gasPrice:c,maxFeePerGas:i,maxPriorityFeePerGas:m,nonce:f,to:d,value:h},"sendUnsignedTransaction");return await a.request({method:"eth_sendUnsignedTransaction",params:[g]})}export{U as sendUnsignedTransaction};
+//# sourceMappingURL=sendUnsignedTransaction.mjs.map

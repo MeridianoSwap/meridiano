@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.14/_esm/utils/signature/serializeErc6492Signature */
+import{erc6492MagicBytes as a}from"../../constants/bytes.mjs";import{encodeAbiParameters as n}from"../abi/encodeAbiParameters.mjs";import{concatHex as c}from"../data/concat.mjs";import{hexToBytes as m}from"../encoding/toBytes.mjs";function u(t){let{address:r,data:o,signature:s,to:i="hex"}=t,e=c([n([{type:"address"},{type:"bytes"},{type:"bytes"}],[r,o,s]),a]);return i==="hex"?e:m(e)}export{u as serializeErc6492Signature};
+//# sourceMappingURL=serializeErc6492Signature.mjs.map

@@ -1,0 +1,3 @@
+/* esm.sh - @ethersproject/constants@5.8.0 */
+var o="0x0000000000000000000000000000000000000000";import{BigNumber as f}from"./m0042.js";var r=f.from(-1),e=f.from(0),t=f.from(1),n=f.from(2),s=f.from("1000000000000000000"),m=f.from("0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"),x=f.from("-0x8000000000000000000000000000000000000000000000000000000000000000"),c=f.from("0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff");var i="0x0000000000000000000000000000000000000000000000000000000000000000";var p="\u039E";export{o as AddressZero,p as EtherSymbol,i as HashZero,c as MaxInt256,m as MaxUint256,x as MinInt256,r as NegativeOne,t as One,n as Two,s as WeiPerEther,e as Zero};
+//# sourceMappingURL=constants.mjs.map

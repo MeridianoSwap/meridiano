@@ -1,0 +1,3 @@
+/* esm.sh - motion@10.16.2 */
+export*from"./m0550.js";export*from"./m0551.js";import{animate as o,withControls as i}from"./m0550.js";import{isFunction as a}from"./m0552.js";import{Animation as m}from"./m0553.js";function e(t,r={}){return i([()=>{let n=new m(t,[0,1],r);return n.finished.catch(()=>{}),n}],r,r.duration)}function f(t,r,n){return(a(t)?e:o)(t,r,n)}export{f as animate};
+//# sourceMappingURL=motion.mjs.map

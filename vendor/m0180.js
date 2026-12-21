@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.14/_esm/utils/errors/getCallError */
+import{CallExecutionError as c}from"../../errors/contract.mjs";import{UnknownNodeError as i}from"../../errors/node.mjs";import{getNodeError as u}from"./getNodeError.mjs";function a(r,{docsPath:t,...o}){let e=(()=>{let n=u(r,o);return n instanceof i?r:n})();return new c(e,{docsPath:t,...o})}export{a as getCallError};
+//# sourceMappingURL=getCallError.mjs.map

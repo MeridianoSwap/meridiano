@@ -1,0 +1,14 @@
+# local / temporary
+*.zip
+_to_delete/
+vendor_new/
+.wrangler/
+node_modules/
+.env
+.env.*
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
+
+meridiano-aviso-bloqueo-preview.html

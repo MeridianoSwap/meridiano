@@ -1,0 +1,43 @@
+# Meridiano Swap
+
+> Independent, non-custodial interface for moving native USDC between 13 networks with Circle CCTP, for swapping and bridging other tokens through LI.FI routes, and for placing limit orders (EVM networks) settled by CoW Protocol. Users sign every transaction in their own wallet; Meridiano never holds funds. Not affiliated with Circle or LI.FI.
+
+Meridiano burns USDC on the source network and mints native USDC on the destination (no wrapped tokens). Networks: Ethereum, Solana, Base, Arbitrum, OP Mainnet, Avalanche, Polygon PoS, Linea, Unichain, Sonic, World Chain, Sei, Codex. The interface is available in 14 languages. Nothing here is financial advice; transfers on mainnet involve real funds and risk.
+
+## App
+- [Meridiano Swap](https://meridianoswap.com/): bridge, swap, limit orders, find a transfer by burn transaction hash, and history.
+
+## FAQ
+- What is Meridiano? A non-custodial web interface to move native USDC with Circle CCTP, swap tokens through LI.FI and place limit orders through CoW Protocol. It never holds funds.
+- What is a limit order? An order that only fills at the price you set or better. On Meridiano you sign it with your wallet; CoW Protocol solvers fill it when the market reaches your price, and you can cancel it at any time.
+- Does a limit order cost gas? The fill is paid for by the network’s solvers; you only pay gas for the one-time token approval. Meridiano charges nothing to cancel.
+- What does Meridiano charge? A small fee shown before you sign. On limit orders it is taken from the amount you receive, only when the order fills.
+- Which networks support limit orders? Ethereum, Base and Arbitrum.
+
+## Guides (English)
+- [How a USDC CCTP bridge works](https://meridianoswap.com/guides/how-usdc-cctp-bridge-works/): CCTP moves native USDC between blockchains by burning it on one network and minting it on another. How each step works, Standard vs Fast, and what can go wrong.
+- [How to bridge USDC between chains](https://meridianoswap.com/guides/bridge-usdc-between-chains/): Step by step: connect your wallet, pick networks, choose Standard or Fast, review every cost and sign. Native USDC on 13 networks, no wrapped tokens.
+- [Native vs wrapped USDC](https://meridianoswap.com/guides/native-vs-wrapped-usdc/): Native USDC is issued by Circle on each network; wrapped USDC is a bridge-backed copy. The difference, the risks and how to tell which one you hold.
+- [CCTP Standard vs Fast: which one to choose](https://meridianoswap.com/guides/cctp-standard-vs-fast/): Standard waits for source-network confirmations (currently no protocol fee); Fast gets Circle’s attestation sooner for a fee. How to choose.
+- [Closed the tab mid-transfer? How to finish a CCTP transfer](https://meridianoswap.com/guides/recover-stuck-cctp-transfer/): If you closed the page after burning USDC, your funds are not lost. Find the burn transaction hash and finish the mint on the destination network.
+- [What is a limit order and when should you use one?](https://meridianoswap.com/guides/what-is-a-limit-order/): A limit order buys or sells a token only at the price you set. How it differs from a market order, when it helps, and what to expect.
+- [How to place and cancel a limit order on Meridiano](https://meridianoswap.com/guides/how-to-place-a-limit-order/): Step by step: choose the pair and price, set an expiry, approve the token once, sign the order and cancel it if you change your mind.
+- [Why a limit order is not filled and what to check](https://meridianoswap.com/guides/limit-order-not-filled/): The price was not reached, the order expired, the balance or approval changed, or liquidity is thin. A checklist for an open limit order that does not fill.
+- [How CoW Protocol works](https://meridianoswap.com/guides/how-cow-protocol-works/): CoW Protocol settles signed orders in batches through competing solvers. What that means for limit orders, prices and MEV protection, in plain language.
+
+## Legal
+- [Terms of Use](https://meridianoswap.com/terms/)
+- [Privacy Policy](https://meridianoswap.com/privacy/)
+- [Términos de uso](https://meridianoswap.com/es/terminos/)
+- [Política de privacidad](https://meridianoswap.com/es/privacidad/)
+
+## Guías (Español)
+- [Cómo funciona un puente USDC con CCTP](https://meridianoswap.com/es/guias/como-funciona-un-puente-cctp/): CCTP mueve USDC nativo entre blockchains quemándolo en una red y emitiéndolo en otra. Cada paso, Estándar vs Rápida y qué puede salir mal.
+- [Cómo enviar USDC entre redes](https://meridianoswap.com/es/guias/enviar-usdc-entre-redes/): Paso a paso: conecta tu wallet, elige redes, escoge Estándar o Rápida, revisa cada coste y firma. USDC nativo en 13 redes, sin tokens envueltos.
+- [USDC nativo vs envuelto](https://meridianoswap.com/es/guias/usdc-nativo-vs-envuelto/): El USDC nativo lo emite Circle en cada red; el envuelto es una copia respaldada por un puente. Diferencias, riesgos y cómo saber cuál tienes.
+- [CCTP Estándar vs Rápida: cuál elegir](https://meridianoswap.com/es/guias/cctp-estandar-vs-rapida/): Estándar espera las confirmaciones de la red de origen (hoy sin comisión de protocolo); Rápida obtiene antes la atestación de Circle por una comisión. Cómo elegir.
+- [¿Cerraste la pestaña a mitad? Cómo terminar una transferencia CCTP](https://meridianoswap.com/es/guias/recuperar-transferencia-cctp/): Si cerraste la página tras quemar USDC, no has perdido los fondos. Localiza el hash de la quema y termina la emisión en la red de destino.
+- [Qué es una orden limit y cuándo conviene usarla](https://meridianoswap.com/es/guias/que-es-una-orden-limit/): Una orden limit compra o vende un token solo al precio que fijas. En qué se diferencia de una orden a mercado, cuándo ayuda y qué esperar.
+- [Cómo colocar y cancelar una orden limit en Meridiano](https://meridianoswap.com/es/guias/como-colocar-una-orden-limit/): Paso a paso: elige el par y el precio, fija la caducidad, aprueba el token una vez, firma la orden y cancélala si cambias de idea.
+- [Por qué una orden limit no se ejecuta y qué revisar](https://meridianoswap.com/es/guias/orden-limit-no-se-ejecuta/): No se alcanzó el precio, la orden caducó, cambió el saldo o la aprobación, o hay poca liquidez. Lista de comprobación para una orden limit abierta que no se ejecuta.
+- [Cómo funciona CoW Protocol](https://meridianoswap.com/es/guias/como-funciona-cow-protocol/): CoW Protocol liquida órdenes firmadas por lotes con solvers que compiten. Qué implica para las órdenes limit, los precios y la protección MEV.

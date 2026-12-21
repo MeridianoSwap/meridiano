@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.14/_esm/utils/blob/commitmentToVersionedHash */
+import{bytesToHex as i}from"../encoding/toHex.mjs";import{sha256 as m}from"../hash/sha256.mjs";function y(o){let{commitment:e,version:s=1}=o,n=o.to??(typeof e=="string"?"hex":"bytes"),t=m(e,"bytes");return t.set([s],0),n==="bytes"?t:i(t)}export{y as commitmentToVersionedHash};
+//# sourceMappingURL=commitmentToVersionedHash.mjs.map

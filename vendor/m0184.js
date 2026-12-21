@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.14/_esm/utils/errors/getTransactionError */
+import{UnknownNodeError as c}from"../../errors/node.mjs";import{TransactionExecutionError as i}from"../../errors/transaction.mjs";import{getNodeError as u}from"./getNodeError.mjs";function s(r,{docsPath:t,...o}){let e=(()=>{let n=u(r,o);return n instanceof c?r:n})();return new i(e,{docsPath:t,...o})}export{s as getTransactionError};
+//# sourceMappingURL=getTransactionError.mjs.map

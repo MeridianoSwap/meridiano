@@ -1,0 +1,22 @@
+{
+ "name": "Meridiano Swap",
+ "short_name": "Meridiano",
+ "description": "Native USDC bridge and token swap. Non-custodial.",
+ "start_url": "/",
+ "scope": "/",
+ "icons": [
+  {
+   "src": "/logos/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/logos/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ],
+ "theme_color": "#7c3aed",
+ "background_color": "#faf7ff",
+ "display": "browser"
+}

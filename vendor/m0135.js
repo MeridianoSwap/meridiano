@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.14/chains/utils */
+import{assertCurrentChain as t}from"../_esm/utils/chain/assertCurrentChain.mjs";import{defineChain as a}from"../_esm/utils/chain/defineChain.mjs";import{extractChain as C}from"../_esm/utils/chain/extractChain.mjs";import{getChainContractAddress as i}from"../_esm/utils/chain/getChainContractAddress.mjs";export{t as assertCurrentChain,a as defineChain,C as extractChain,i as getChainContractAddress};
+//# sourceMappingURL=utils.mjs.map

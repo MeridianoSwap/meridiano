@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><script>if(location.hostname==='www.meridianoswap.com')location.replace('https://meridianoswap.com'+location.pathname+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cerraste la pestaña? Completa tu transferencia CCTP | Meridiano</title>
+<meta name="description" content="Si cerraste la página tras quemar USDC, no has perdido los fondos. Localiza el hash de la quema y termina la emisión en la red de destino.">
+<link rel="canonical" href="https://meridianoswap.com/es/guias/recuperar-transferencia-cctp/">
+<link rel="alternate" hreflang="es" href="https://meridianoswap.com/es/guias/recuperar-transferencia-cctp/">
+<link rel="alternate" hreflang="en" href="https://meridianoswap.com/guides/recover-stuck-cctp-transfer/">
+<link rel="alternate" hreflang="x-default" href="https://meridianoswap.com/guides/recover-stuck-cctp-transfer/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Meridiano Swap">
+<meta property="og:title" content="¿Cerraste la pestaña? Completa tu transferencia CCTP">
+<meta property="og:description" content="Si cerraste la página tras quemar USDC, no has perdido los fondos. Localiza el hash de la quema y termina la emisión en la red de destino.">
+<meta property="og:url" content="https://meridianoswap.com/es/guias/recuperar-transferencia-cctp/">
+<meta property="og:image" content="https://meridianoswap.com/logos/og-image-v2.png">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="¿Cerraste la pestaña? Completa tu transferencia CCTP">
+<meta name="twitter:description" content="Si cerraste la página tras quemar USDC, no has perdido los fondos. Localiza el hash de la quema y termina la emisión en la red de destino.">
+<meta name="twitter:image" content="https://meridianoswap.com/logos/og-image-v2.png">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" href="/logos/favicon.ico" sizes="48x48 32x32">
+<link rel="icon" type="image/png" sizes="192x192" href="/logos/icon-192.png">
+<link rel="apple-touch-icon" href="/logos/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font-family:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.7;color:#1b1633;background:#F8F5FF}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(620px 520px at 6% 18%,rgba(190,160,255,.5),transparent 70%),radial-gradient(560px 480px at 96% 24%,rgba(255,170,225,.38),transparent 70%),radial-gradient(520px 420px at 84% 2%,rgba(120,225,200,.34),transparent 70%),radial-gradient(560px 460px at 14% 76%,rgba(110,150,255,.26),transparent 70%)}
+a{color:#5B3FE0;text-underline-offset:3px}a:hover{color:#3F2AA8}
+.top{border-bottom:1px solid #e9e1f8;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
+.top .in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#1b1633;font-weight:700;letter-spacing:0;font-size:15px}
+.brand svg{transform-origin:50% 50%}.brand:hover svg,.brand:focus-visible svg{animation:bj .65s ease-in-out}@keyframes bj{0%{transform:rotate(0) scale(1)}12%{transform:rotate(-18deg) scale(1.18)}28%{transform:rotate(15deg) scale(1.16)}44%{transform:rotate(-10deg) scale(1.12)}60%{transform:rotate(6deg) scale(1.08)}78%{transform:rotate(-3deg) scale(1.04)}100%{transform:rotate(0) scale(1)}}@media(prefers-reduced-motion:reduce){.brand:hover svg{animation:none}}
+.ch{display:inline-block;transform-origin:50% 70%}@keyframes ch-jig{0%,100%{transform:rotate(0) translateY(0)}18%{transform:rotate(-16deg) translateY(-3px)}38%{transform:rotate(13deg) translateY(1px)}58%{transform:rotate(-9deg) translateY(-1px)}78%{transform:rotate(4deg)}}.sc-out .ch,.sc-in .ch{animation:ch-jig .65s ease-in-out both;animation-delay:calc(var(--i) * 38ms)}@media (prefers-reduced-motion:reduce){.sc-out .ch,.sc-in .ch{animation:none}}
+.bname{display:inline-block;clip-path:inset(-12px -48px -12px 0)}.bni{display:inline-block;will-change:transform}@keyframes bni-out{0%{transform:translateX(0)}28%{transform:translateX(18px)}100%{transform:translateX(-112%)}}@keyframes bni-in{0%{transform:translateX(-112%)}68%{transform:translateX(10px)}100%{transform:translateX(0)}}.sc-out .bni{animation:bni-out .8s cubic-bezier(.3,0,.2,1) forwards}.sc-in .bni{animation:bni-in .7s cubic-bezier(.3,0,.2,1) both}@media(prefers-reduced-motion:reduce){.sc-out .bni{animation:none;transform:translateX(-112%)}.sc-in .bni{animation:none}}
+.btn{display:inline-block;background:#1b1633;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:10px 18px;border-radius:12px;line-height:1.2}
+.btn:hover{background:#5B3FE0;color:#fff}
+main{max-width:740px;margin:0 auto;padding:44px 20px 24px}
+.crumbs{font-size:14px;color:#6b6585;margin:0 0 18px}.crumbs a{color:#6b6585}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:0;margin:0 0 18px;font-weight:700}
+.lead{font-size:19.5px;color:#3d3757;margin:0 0 8px}
+.meta{font-size:13.5px;color:#6b6585;margin:0 0 30px}
+h2{font-size:25px;line-height:1.25;letter-spacing:0;margin:40px 0 12px;font-weight:700}
+h3{font-size:19px;margin:26px 0 8px}
+p,ul,ol{margin:0 0 16px}li{margin:0 0 8px}
+.cta{margin:42px 0 8px;padding:24px;border:1px solid #e4daf7;border-radius:20px;background:#faf7ff}
+.cta p{margin:0 0 14px;font-weight:600;font-size:19px}
+details{border-top:1px solid #e9e1f8;padding:14px 0}details:last-of-type{border-bottom:1px solid #e9e1f8}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::after{content:"+";color:#5B3FE0;font-weight:700}details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:#3d3757}
+.rel{margin-top:36px;font-size:16px}.rel ul{padding-left:20px}
+footer{max-width:740px;margin:30px auto 0;padding:26px 20px 60px;border-top:1px solid #e9e1f8;font-size:13.5px;color:#6b6585;line-height:1.6}
+footer p{margin:0 0 10px}
+@media(max-width:600px){body{font-size:16.5px}main{padding-top:30px}h2{font-size:22px}}*,*::before,*::after{letter-spacing:0!important}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"¿Cerraste la pestaña? Completa tu transferencia CCTP","description":"Si cerraste la página tras quemar USDC, no has perdido los fondos. Localiza el hash de la quema y termina la emisión en la red de destino.","datePublished":"2026-12-08","dateModified":"2026-12-13","inLanguage":"es","mainEntityOfPage":"https://meridianoswap.com/es/guias/recuperar-transferencia-cctp/","image":"https://meridianoswap.com/logos/og-image-v2.png","author":{"@type":"Organization","name":"Meridiano","url":"https://meridianoswap.com/"},"publisher":{"@type":"Organization","name":"Meridiano","url":"https://meridianoswap.com/","logo":{"@type":"ImageObject","url":"https://meridianoswap.com/logos/icon-512.png"}}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Meridiano","item":"https://meridianoswap.com/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://meridianoswap.com/es/guias/"},{"@type":"ListItem","position":3,"name":"¿Cerraste la pestaña a mitad? Cómo terminar una transferencia CCTP","item":"https://meridianoswap.com/es/guias/recuperar-transferencia-cctp/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Perdí mis USDC si cerré la página después de la quema?","acceptedAnswer":{"@type":"Answer","text":"No. La quema queda registrada en la red y la transferencia se puede completar con el hash de su transacción."}},{"@type":"Question","name":"¿Dónde encuentro el hash de la quema?","acceptedAnswer":{"@type":"Answer","text":"En el historial de tu wallet o en el explorador de bloques de la red de origen, buscando tu dirección."}},{"@type":"Question","name":"¿Necesito gas para terminar la transferencia?","acceptedAnswer":{"@type":"Answer","text":"Sí. Firmar la emisión en la red de destino requiere una pequeña cantidad del token nativo de esa red."}},{"@type":"Question","name":"¿Puede terminar otra persona mi transferencia?","acceptedAnswer":{"@type":"Answer","text":"Sí, en el sentido de que cualquiera puede pagar el gas para enviar la emisión, pero el USDC solo puede emitirse al destinatario que elegiste al quemar. Nadie puede desviarlo."}},{"@type":"Question","name":"¿Cuánto debo esperar antes de preocuparme?","acceptedAnswer":{"@type":"Answer","text":"Las transferencias Estándar pueden tardar mucho en algunas redes de origen: Circle indica unos 15 a 19 minutos para Ethereum y muchas redes de capa 2, y de 6 a 32 horas en Linea. Primero comprueba si la quema está confirmada y si la atestación está lista. Si la quema está confirmada, la emisión puede completarse con la atestación de Circle."}},{"@type":"Question","name":"¿Y si mi transacción de quema falló?","acceptedAnswer":{"@type":"Answer","text":"Entonces no se quemó nada y tu USDC sigue en tu wallet de la red de origen. Puedes intentarlo de nuevo tras revisar el gas y la red."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="/" aria-label="Meridiano"><svg width="26" height="26" viewBox="-1 -1 28 28" fill="none" aria-hidden="true"><defs><linearGradient id="mlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FC9A5"/><stop offset=".5" stop-color="#4F7BF0"/><stop offset="1" stop-color="#B57CF5"/></linearGradient></defs><circle cx="13" cy="13" r="11" stroke="url(#mlg)" stroke-width="2.6"/><path d="M13 2c-4 3-5.5 7-5.5 11S9 21 13 24c4-3 5.5-7 5.5-11S17 5 13 2Z" stroke="#1b1633" stroke-width="2.4"/></svg><span class="bname"><span class="bni" aria-hidden="true"><span class="ch" style="--i:0">M</span><span class="ch" style="--i:1">E</span><span class="ch" style="--i:2">R</span><span class="ch" style="--i:3">I</span><span class="ch" style="--i:4">D</span><span class="ch" style="--i:5">I</span><span class="ch" style="--i:6">A</span><span class="ch" style="--i:7">N</span><span class="ch" style="--i:8">O</span></span></span></a><a class="btn" href="/">Abrir Meridiano</a></div></header>
+<main>
+<p class="crumbs"><a href="/">Inicio</a> › <a href="/es/guias/">Guías</a></p>
+<article>
+<h1>¿Cerraste la pestaña a mitad? Cómo terminar una transferencia CCTP</h1>
+<p class="lead">Una transferencia CCTP tiene dos mitades en la blockchain: la quema en la red de origen y la emisión en la de destino. Si algo la interrumpe entre ambas, la quema ya está registrada y la transferencia se puede completar.</p>
+<p class="meta">Publicado 2026-12-08 · Actualizado 2026-12-13 · <a href="/guides/recover-stuck-cctp-transfer/" hreflang="en" lang="en">English</a></p>
+
+<h2>Por qué no pierdes los fondos</h2>
+<p>Cuando firmaste la quema, esos USDC dejaron de existir en la red de origen y la transacción quedó registrada en la blockchain. La atestación de Circle está ligada a esa quema, y la emisión en la red de destino es lo que la convierte de nuevo en USDC. Cerrar una pestaña del navegador no deshace ninguna de las dos cosas.</p>
+
+<h2>Pasos para terminar la transferencia</h2>
+<ol>
+<li><strong>Localiza el hash de la quema.</strong> Abre el historial de tu wallet o el explorador de bloques de la red de origen y copia el hash de la transacción que quemó los USDC.</li>
+<li><strong>Abre la pestaña Buscar</strong> en <a href="/#bridgeCard">Meridiano</a> y pega el hash.</li>
+<li><strong>Espera la atestación</strong> si aún no está lista. Las transferencias Estándar esperan las confirmaciones de la red de origen, así que puede tardar.</li>
+<li><strong>Firma la emisión</strong> en la red de destino. Necesitas un poco del token nativo de esa red para el gas.</li>
+</ol>
+
+<h2>Dónde puede estar tu transferencia</h2>
+<p>Una transferencia CCTP pasa por tres estados, y saber en cuál estás te dice qué hacer:</p>
+<ol>
+<li><strong>La quema no está confirmada.</strong> La transacción sigue pendiente o ha fallado en la red de origen. Mira su estado en el explorador de bloques. Si falló, no se quemó nada y tu USDC sigue en tu wallet.</li>
+<li><strong>La quema está confirmada y la atestación está pendiente.</strong> El USDC está quemado y Circle aún no ha emitido la autorización firmada. Las transferencias Estándar esperan a que la red de origen finalice, así que puede tardar: Circle indica unos 15 a 19 minutos para Ethereum y muchas redes de capa 2, y de 6 a 32 horas en Linea. No hay ningún fallo; solo toca esperar.</li>
+<li><strong>La atestación está lista y la emisión no se ha hecho.</strong> Es el estado típico de una pestaña cerrada. Solo falta enviar la emisión en la red de destino.</li>
+</ol>
+
+<h2>Cómo leer la transacción de la quema</h2>
+<p>Abre la transacción en el explorador de bloques de la red de origen. El estado debe ser Correcta (Success), y los detalles deben mostrar una llamada al mensajero de tokens de Circle y una quema de USDC por la cantidad que enviaste. Si la transacción que copiaste es solo una aprobación u otra operación, no es la quema; busca la siguiente en el historial de tu dirección.</p>
+
+<h2>¿Quién puede terminar la emisión?</h2>
+<p>Salvo que quien envía lo restrinja, cualquiera puede presentar el mensaje firmado en la red de destino, y el USDC se emite siempre al destinatario fijado en la quema. Así que puedes terminarla desde otro navegador o dispositivo, y nadie más puede desviar los fondos. Eso también significa que nunca debes compartir tu frase semilla ni tu clave privada para «recuperar» una transferencia: nunca hacen falta.</p>
+
+<h2>Motivos habituales por los que parece atascada</h2>
+<ul>
+<li>Sigues esperando la atestación porque la red de origen aún no ha finalizado la quema.</li>
+<li>Tu wallet está conectada a la red equivocada, o a una cuenta distinta de la que usaste.</li>
+<li>No hay gas en la red de destino para firmar la emisión.</li>
+<li>Has pegado un hash que no es el de la quema.</li>
+<li>La red de destino está congestionada y la emisión tarda más en confirmarse.</li>
+</ul>
+
+<h2>Cómo mantenerte seguro mientras recuperas</h2>
+<p>Los falsos servicios de «recuperación» y los mensajes privados no solicitados son una forma habitual de robar fondos a quien tiene una transferencia retrasada. Meridiano nunca te escribirá primero, ni te pedirá tu frase semilla, ni te pedirá conectar desde un enlace que no hayas escrito tú. Usa solo <a href="/">meridianoswap.com</a>. Para entender todo el proceso, lee <a href="/es/guias/como-funciona-un-puente-cctp/">cómo funciona un puente CCTP</a>.</p>
+
+<h2>Si sigue sin completarse</h2>
+<ul>
+<li>Comprueba que el hash es el de la quema y no el de una aprobación u otra transacción.</li>
+<li>Asegúrate de que la wallet está conectada a la cuenta correcta y tiene gas en la red de destino.</li>
+<li>Mira la pestaña Historial: allí aparecen las transferencias hechas desde el mismo navegador.</li>
+</ul>
+<p>Revisa siempre las direcciones y las solicitudes de firma en tu propia wallet antes de confirmar.</p>
+<h2>Preguntas frecuentes</h2>
+<details><summary>¿Perdí mis USDC si cerré la página después de la quema?</summary><p>No. La quema queda registrada en la red y la transferencia se puede completar con el hash de su transacción.</p></details><details><summary>¿Dónde encuentro el hash de la quema?</summary><p>En el historial de tu wallet o en el explorador de bloques de la red de origen, buscando tu dirección.</p></details><details><summary>¿Necesito gas para terminar la transferencia?</summary><p>Sí. Firmar la emisión en la red de destino requiere una pequeña cantidad del token nativo de esa red.</p></details><details><summary>¿Puede terminar otra persona mi transferencia?</summary><p>Sí, en el sentido de que cualquiera puede pagar el gas para enviar la emisión, pero el USDC solo puede emitirse al destinatario que elegiste al quemar. Nadie puede desviarlo.</p></details><details><summary>¿Cuánto debo esperar antes de preocuparme?</summary><p>Las transferencias Estándar pueden tardar mucho en algunas redes de origen: Circle indica unos 15 a 19 minutos para Ethereum y muchas redes de capa 2, y de 6 a 32 horas en Linea. Primero comprueba si la quema está confirmada y si la atestación está lista. Si la quema está confirmada, la emisión puede completarse con la atestación de Circle.</p></details><details><summary>¿Y si mi transacción de quema falló?</summary><p>Entonces no se quemó nada y tu USDC sigue en tu wallet de la red de origen. Puedes intentarlo de nuevo tras revisar el gas y la red.</p></details>
+<div class="cta"><p>Mueve USDC entre redes en pocos clics</p><a class="btn" href="/">Abrir Meridiano</a></div>
+<div class="rel"><h3>Guías relacionadas</h3><ul><li><a href="/es/guias/como-funciona-un-puente-cctp/">Cómo funciona un puente USDC con CCTP</a></li><li><a href="/es/guias/enviar-usdc-entre-redes/">Cómo enviar USDC entre redes</a></li><li><a href="/es/guias/usdc-nativo-vs-envuelto/">USDC nativo vs envuelto</a></li><li><a href="/es/guias/cctp-estandar-vs-rapida/">CCTP Estándar vs Rápida: cuál elegir</a></li><li><a href="/es/guias/que-es-una-orden-limit/">Qué es una orden limit y cuándo conviene usarla</a></li><li><a href="/es/guias/como-colocar-una-orden-limit/">Cómo colocar y cancelar una orden limit en Meridiano</a></li><li><a href="/es/guias/orden-limit-no-se-ejecuta/">Por qué una orden limit no se ejecuta y qué revisar</a></li><li><a href="/es/guias/como-funciona-cow-protocol/">Cómo funciona CoW Protocol</a></li></ul></div>
+</article>
+</main>
+<footer><p>Sin custodia: Meridiano nunca tiene tus fondos. Firmas cada transacción en tu propia wallet.</p><p>Interfaz independiente, no afiliada a Circle ni a LI.FI. Mover criptoactivos conlleva riesgos, incluida la pérdida total de los fondos. Son fondos reales en mainnet: revisa cada firma en tu wallet antes de confirmar. Nada de lo que aparece aquí es asesoramiento financiero.</p><p><a href="/es/terminos/">Términos de uso</a> · <a href="/es/privacidad/">Política de privacidad</a></p></footer>
+<script>(function(){var r=document.documentElement,s=0;function u(){var y=window.scrollY||0;if(!s&&y>60){s=1;r.classList.remove('sc-in');r.classList.add('sc-out')}else if(s&&y<20){s=0;r.classList.remove('sc-out');r.classList.add('sc-in')}}window.addEventListener('scroll',u,{passive:true});u()})()</script>
+</body>
+</html>

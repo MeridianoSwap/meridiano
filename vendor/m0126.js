@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.14/_esm/chains/definitions/zksyncLocalNode */
+import{defineChain as e}from"../../utils/chain/defineChain.mjs";import{chainConfig as o}from"../../zksync/chainConfig.mjs";var c=e({...o,id:270,name:"ZKsync CLI Local Node",network:"zksync-cli-local-node",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:{default:{http:["http://localhost:3050"]}},testnet:!0});export{c as zksyncLocalNode};
+//# sourceMappingURL=zksyncLocalNode.mjs.map

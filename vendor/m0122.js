@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.14/_esm/chains/definitions/zksyncInMemoryNode */
+import{defineChain as e}from"../../utils/chain/defineChain.mjs";import{chainConfig as n}from"../../zksync/chainConfig.mjs";var r=e({...n,id:260,name:"ZKsync InMemory Node",network:"zksync-in-memory-node",nativeCurrency:{name:"Ether",symbol:"ETH",decimals:18},rpcUrls:{default:{http:["http://localhost:8011"]}},testnet:!0});export{r as zksyncInMemoryNode};
+//# sourceMappingURL=zksyncInMemoryNode.mjs.map
