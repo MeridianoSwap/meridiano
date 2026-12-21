@@ -1,0 +1,8 @@
+wrangler.jsonc
+.assetsignore
+.gitignore
+.gitattributes
+README.md
+LICENSE
+SECURITY.md
+tools/
