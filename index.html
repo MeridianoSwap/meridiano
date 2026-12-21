@@ -1044,7 +1044,7 @@ window.UI={solOn:function(v){SOL_ON=!!v},offN:offN,dotStyle:dotStyle,refreshDots
 applyLang();
 </script>
 <script src="config.js"></script>
-<script src="bg.js?v=20261221m" defer></script>
+<script src="bg.js?v=20261221o" defer></script>
 <script type="module" src="app.js"></script>
 
 <script id="fx-js">
@@ -1157,7 +1157,8 @@ body::before{content:none}
 #bgtip .ch{font-weight:700;font-size:13px}#bgtip .up{color:#12a37f}#bgtip .dn{color:#e5484d}#bgtip .u{font-weight:500;opacity:.6}
 #bgtip svg{display:block;margin-top:6px;width:100%;height:46px}#bgtip .lb{display:flex;justify-content:space-between;font-size:10.5px;opacity:.5;margin-top:2px}
 h1{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--fg)!important;font-weight:700!important;letter-spacing:0}
-header.top{background:color-mix(in srgb,var(--surface) 80%,transparent)!important;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top{background:transparent!important;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid transparent!important;box-shadow:none!important;transition:background-color .25s ease,border-color .25s ease}
+html.sc-out header.top{background:color-mix(in srgb,var(--surface) 80%,transparent)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)!important}
 .btn{background:var(--ink)!important;color:var(--ink-fg)!important;border-radius:12px!important}
 .btn:hover{background:var(--ink-hover)!important}
 #cta,#scta,#retry,.btn.big:not(.ghost){background:linear-gradient(90deg,#69c6d7 0%,#5282ff,#3F6EE8 45%,#b496f4 100%)!important;color:#fff!important;border-radius:16px!important;margin-top:5px}
