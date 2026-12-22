@@ -924,7 +924,7 @@ function makeCS(id,items,pair){
   btn.appendChild(dot);btn.appendChild(nm);
   btn.insertAdjacentHTML('beforeend','<svg class="cs-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
   var pop=document.createElement('div');pop.className='cs-pop';pop.hidden=true;
-  var search=document.createElement('input');search.className='cs-search';search.setAttribute('data-i18n-ph',sel.getAttribute('data-ph')||'searchPh');search.autocomplete='off';search.spellcheck=false;search.setAttribute('data-i18n-aria',sel.getAttribute('data-ph')||'searchPh');
+  var search=document.createElement('input');search.className='cs-search';search.name='cs-search';search.id='cs-search-'+(window.__csn=(window.__csn||0)+1);search.setAttribute('data-i18n-ph',sel.getAttribute('data-ph')||'searchPh');search.autocomplete='off';search.spellcheck=false;search.setAttribute('data-i18n-aria',sel.getAttribute('data-ph')||'searchPh');
   var list=document.createElement('div');list.className='cs-list';list.setAttribute('role','listbox');
   pop.appendChild(search);pop.appendChild(list);
   wrap.insertBefore(btn,sel);wrap.appendChild(pop);
@@ -1044,7 +1044,7 @@ window.UI={solOn:function(v){SOL_ON=!!v},offN:offN,dotStyle:dotStyle,refreshDots
 applyLang();
 </script>
 <script src="config.js"></script>
-<script src="bg.js?v=20261221o" defer></script>
+<script src="bg.js?v=20261222a" defer></script>
 <script type="module" src="app.js"></script>
 
 <script id="fx-js">

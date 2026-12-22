@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 var API='https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=true&price_change_percentage=24h';
-var KEY='mer-top100b',TTL=15*60*1000,R=75;
+var KEY='mer-top100b',TTL=60*1000,R=75;
 /* 3 depth layers by market cap: 0 far (small, very blurred) … 2 near (big, little blur). z=size, v=drift speed, a=alpha, b=blur in screen px */
 var LAY=[{z:1.5,v:.55,a:.26,b:15},{z:1.85,v:1,a:.34,b:8},{z:2.75,v:1.6,a:.46,b:3.6}]; /* 0 = rank 36-100 (small, very blurred), 1 = rank 11-35, 2 = top 10 (largest, least blurred) */
 var PAR=[.4,.75,1.25]; /* scroll parallax per layer: far drifts up slowly, near fast (page scrolls at 1) */
@@ -172,4 +172,14 @@ addEventListener('scroll',function(){if(mx<-999)return;if(!raf)raf=requestAnimat
 document.addEventListener('pointerleave',function(){mx=my=-9999});addEventListener('blur',function(){mx=my=-9999});
 addEventListener('resize',function(){if(data.length)build()});
 getData(function(d){data=d;build();if(!running){running=true;requestAnimationFrame(frame)}});
+/* live prices: refresh numbers in place every 60 s while the tab is visible (no rebuild, coins keep moving) */
+function refresh(){
+  if(document.hidden)return;
+  fetch(API).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    var n=slim(j);if(!n.length)return;var m={};n.forEach(function(x){m[x.id]=x});
+    coins.forEach(function(c){var x=m[c.d.id];if(x){c.d.p=x.p;c.d.ch=x.ch;c.d.sp=x.sp}});
+    try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:n}))}catch(e){}
+    if(active)setTip(active)}).catch(function(){})}
+setInterval(refresh,60000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){var t=0;try{t=JSON.parse(localStorage.getItem(KEY)||'{}').t||0}catch(e){}if(Date.now()-t>60000)refresh()}});
 })();

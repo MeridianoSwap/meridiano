@@ -307,7 +307,7 @@ function Picker(host,role){
  var mnb=document.createElement('button');mnb.type='button';mnb.className='mnb';mnb.setAttribute('aria-expanded','false');
  mnb.innerHTML='<span class="mnl">Network</span><span class="mnv"><span class="dot" data-k="nd"></span><span class="nn"></span></span><span class="mpc">▾</span>';
  var mpn=document.createElement('div');mpn.className='mpn';mpn.hidden=true;
- var inp=document.createElement('input');inp.className='cs-search';inp.autocomplete='off';inp.spellcheck=false;inp.placeholder='Search name or paste address';inp.setAttribute('aria-label','Search token');
+ var inp=document.createElement('input');inp.className='cs-search';inp.name='lim-search';inp.id='lim-search-'+(window.__csn=(window.__csn||0)+1);inp.autocomplete='off';inp.spellcheck=false;inp.placeholder='Search name or paste address';inp.setAttribute('aria-label','Search token');
  var list=document.createElement('div');list.className='cs-list';list.setAttribute('role','listbox');var none=document.createElement('div');none.className='cs-none';none.textContent='No tokens found';none.hidden=true;
  pop.appendChild(inp);pop.appendChild(mnb);pop.appendChild(mpn);pop.appendChild(list);host.appendChild(btn);host.appendChild(pop);
  var opts=[],act=-1;
