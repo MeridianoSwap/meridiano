@@ -1044,7 +1044,7 @@ window.UI={solOn:function(v){SOL_ON=!!v},offN:offN,dotStyle:dotStyle,refreshDots
 applyLang();
 </script>
 <script src="config.js"></script>
-<script src="bg.js?v=20261226a" defer></script>
+<script src="bg.js?v=20261226b" defer></script>
 <script type="module" src="app.js"></script>
 
 <script id="fx-js">
@@ -1142,8 +1142,8 @@ window.addEventListener('scroll',go,{passive:true});go();
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#top"]');if(!a)return;e.preventDefault();var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:rm?'auto':'smooth'});try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}})</script>
 <script>(function(){var e=document.querySelector('main.stage .eyebrow');if(!e)return;var busy=false;function fit(){if(busy)return;busy=true;e.style.marginTop='0px';var top=e.getBoundingClientRect().top+(window.pageYOffset||0);var m=Math.max(89,Math.ceil(innerHeight+48-top));e.style.marginTop=m+'px';busy=false}fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);if(window.ResizeObserver){var ro=new ResizeObserver(fit),n=e.previousElementSibling;while(n){ro.observe(n);n=n.previousElementSibling}}document.addEventListener('click',function(){setTimeout(fit,60);setTimeout(fit,400)})})()</script>
 <style id="newlook">
-html{background:#F8F5FF}
-:root{--bg:#F8F5FF;--surface:#fff;--surface-2:#F1EDFB;--fg:#2B2540;--muted:#5B5478;--line:#E6E0F7;--accent:#a4c9ff;--accent-hover:#0044ff;--accent-fg:#fff;--accent-soft:#EEE8FF;--halo1:transparent;--halo2:transparent;--ink:#2B2540;--ink-hover:#413A5E;--ink-fg:#fff;--sans:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;--mg1:#1A9DB4;--mg2:#3F6EE8;--mg3:#8A5CEB;--blob:1}
+html{background:#FEFFFF}
+:root{--bg:#FEFFFF;--surface:#fff;--surface-2:#F1EDFB;--fg:#2B2540;--muted:#5B5478;--line:#E6E0F7;--accent:#a4c9ff;--accent-hover:#0044ff;--accent-fg:#fff;--accent-soft:#EEE8FF;--halo1:transparent;--halo2:transparent;--ink:#2B2540;--ink-hover:#413A5E;--ink-fg:#fff;--sans:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;--mg1:#1A9DB4;--mg2:#3F6EE8;--mg3:#8A5CEB;--blob:1}
 html[data-theme=dark]{--bg:#0b0b0b;--surface:#161616;--surface-2:#1e1e1e;--fg:#ececec;--muted:#a1a1a1;--line:#2f2f2f;--accent:#f2f2f2;--accent-hover:#ffffff;--accent-fg:#0b0b0b;--accent-soft:#262626;--ink:#f2f2f2;--ink-hover:#d9d9d9;--ink-fg:#0b0b0b;--band-dark:#161616;--sky:#1e1e1e;--sky-fg:#ececec;--blob:0}
 html[data-theme=dark]{background:#0b0b0b}
 html[data-theme=dark] .opt[aria-pressed=true]:not(#_x){border:3px solid #ececec!important;box-shadow:none!important;background:#262626!important}
