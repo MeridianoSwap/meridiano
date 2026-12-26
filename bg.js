@@ -38,7 +38,7 @@ function getData(cb){
 }
 function glyph(sy,id){var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))%360;var k=document.createElement('canvas');k.width=k.height=256;var x=k.getContext('2d');
   var g=x.createLinearGradient(0,0,256,256);g.addColorStop(0,'hsl('+h+',75%,65%)');g.addColorStop(1,'hsl('+((h+40)%360)+',70%,48%)');x.fillStyle=g;x.beginPath();x.arc(128,128,124,0,6.2832);x.fill();
-  x.fillStyle='#fff';x.font='700 96px Figtree,Inter,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(sy.slice(0,3).toUpperCase(),128,136);return k}
+  x.fillStyle='#fff';x.font='700 96px Inter,Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(sy.slice(0,3).toUpperCase(),128,136);return k}
 function blur(src,c){
   /* icon (64px) centred in a padded 192px canvas (1/3), so even a strong blur fades out before the edges: no square plate.
      sigma is chosen so the blur looks the same size on screen whatever the coin's size */
