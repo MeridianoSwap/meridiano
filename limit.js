@@ -422,8 +422,13 @@ var S=[],sSeq=0,SC={};
 function cgUrl(sym,days){var n=st.net,t=TK[n][sym];
  if(sym==='ETH'||sym==='WETH')return'https://api.coingecko.com/api/v3/coins/ethereum/market_chart?vs_currency=usd&days='+days;
  return'https://api.coingecko.com/api/v3/coins/'+cow(n).cg+'/contract/'+t[0].toLowerCase()+'/market_chart?vs_currency=usd&days='+days}
-function cgGet(sym,days){var u=cgUrl(sym,days);if(SC[u]&&Date.now()-SC[u].t<300000)return Promise.resolve(SC[u].v);
- return fetch(u).then(function(r){if(!r.ok)throw new Error('cg '+r.status);return r.json()}).then(function(j){var v=(j.prices||[]);if(v.length<2)throw new Error('cg empty');SC[u]={t:Date.now(),v:v};return v})}
+function cgGet(sym,days){var u=cgUrl(sym,days),LK='mer-cg:'+u,now=Date.now(),st0=null;
+ if(SC[u]&&now-SC[u].t<300000)return Promise.resolve(SC[u].v);
+ try{st0=JSON.parse(localStorage.getItem(LK)||'null')}catch(e){}
+ if(st0&&st0.v&&now-st0.t<600000){SC[u]=st0;return Promise.resolve(st0.v)}
+ function once(){return fetch(u).then(function(r){if(!r.ok)throw new Error('cg '+r.status);return r.json()})}
+ function save(v){var o={t:Date.now(),v:v};SC[u]=o;try{localStorage.setItem(LK,JSON.stringify(o))}catch(e){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf('mer-cg:')===0)localStorage.removeItem(k)});localStorage.setItem(LK,JSON.stringify(o))}catch(e2){}}return v}
+ return once().catch(function(){return new Promise(function(res){setTimeout(res,2500)}).then(once)}).then(function(j){var v=(j.prices||[]);if(v.length<2)throw new Error('cg empty');return save(v)}).catch(function(e){if(st0&&st0.v){SC[u]={t:now-240000,v:st0.v};return st0.v}throw e})}
 function series(){var q=++sSeq,tf=TF[st.tf];S=[];st.cm='load';draw();
  Promise.all([cgGet(st.sell,tf[3]),cgGet(st.buy,tf[3])]).then(function(r){if(q!==sSeq)return;
   var a=r[0],b=r[1],j=0,out=[],step=Math.max(1,Math.floor(a.length/220));
