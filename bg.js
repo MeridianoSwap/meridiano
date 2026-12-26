@@ -1,6 +1,8 @@
 /* Meridiano background: top-100 coins (CoinGecko), blurred; focus + 24h card on hover. Background only. */
 (function(){
 'use strict';
+/* phones and tablets (touch / no hover, or narrow screen): no floating coins, and no CoinGecko request */
+if(window.matchMedia&&window.matchMedia('(hover:none),(pointer:coarse),(max-width:820px)').matches)return;
 var API='https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=true&price_change_percentage=24h';
 var KEY='mer-top100b',TTL=60*1000,R=75;
 /* 3 depth layers by market cap: 0 far (small, very blurred) … 2 near (big, little blur). z=size, v=drift speed, a=alpha, b=blur in screen px */
