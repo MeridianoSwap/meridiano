@@ -106,6 +106,7 @@ const L = { en: {
     qErr: 'Could not get a quote right now ({m}). Try again in a moment.',
     qSol: 'Solana swaps are not enabled in this prototype yet. Choose an EVM network.',
     qOnly: 'Quote only (execution off)',
+    pegUsdc: "USDC on {n} is not issued by Circle: it is a version issued by a third party or a bridge.",
     swSwitch: 'Add that network to your wallet and try again.',
     stApT:'Approve {a}', stApD:'Lets the router use exactly this amount, once.', stSwT:'Swap {a} for {b}', stSwD:'On {c}, through {t}.', stBrT:'Bridge {a} to {c}', stBrD:'From {f} to {c}, through {t}. Can take a few minutes.', stSameT:'Swap {a} for {b}', stArT:'Receive {b} on {c}', stArD:'Delivered to {w}.', stMine:'your address', stThat:'the address you entered', swApprove: 'Approving the token in your wallet…', swSign: 'Confirm the swap in your wallet…', swWait: 'Waiting for confirmation on the network…', swBridge: 'Funds are on their way to the destination network…',
     swFail: 'The operation failed: {m}', swVet: 'The route returned by the provider failed a safety check (unexpected contract, network or amount). Nothing was signed. Refresh the quote and try again.', swOk: 'Swap completed.', swOld: 'The quote expired. We refreshed it: review it and confirm again.',
@@ -344,7 +345,17 @@ async function ensureChain(id) {
   const cur = await prov.request({ method: 'eth_chainId' });
   if (String(cur).toLowerCase() === hexChain(id)) return;
   try { await prov.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: hexChain(id) }] }); }
-  catch (e) { if (e && e.code === 4902) throw Object.assign(new Error(tr('swSwitch')), { soft: true }); throw e; }
+  catch (e) {
+    const oc = e && e.data && e.data.originalError && e.data.originalError.code, nm = CNAME[id], x = NETX[nm];
+    if (!e || (e.code !== 4902 && oc !== 4902 && !/unrecognized chain|not been added|4902/i.test(e.message || ''))) throw e;
+    if (!x) throw Object.assign(new Error(tr('swSwitch')), { soft: true });
+    /* la wallet no conoce la red: se le propone añadirla (el usuario lo aprueba en su wallet) */
+    try { await prov.request({ method: 'wallet_addEthereumChain', params: [{ chainId: hexChain(id), chainName: nm, rpcUrls: [x[0]], blockExplorerUrls: [new URL(x[1]).origin], nativeCurrency: { name: x[2], symbol: x[2], decimals: 18 } }] }); }
+    catch (e2) { if (isReject(e2)) throw e2; throw Object.assign(new Error(tr('swSwitch')), { soft: true }); }
+    let now = await prov.request({ method: 'eth_chainId' });
+    if (String(now).toLowerCase() !== hexChain(id)) { await prov.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: hexChain(id) }] }); now = await prov.request({ method: 'eth_chainId' }); }
+    if (String(now).toLowerCase() !== hexChain(id)) throw Object.assign(new Error(tr('swSwitch')), { soft: true });
+  }
 }
 const isReject = e => e && (e.code === 4001 || e.code === 'ACTION_REJECTED' || /reject|denied|cancel/i.test((e.shortMessage || e.message || '')));
 const short = h => h ? h.slice(0, 8) + '…' + h.slice(-6) : '';
@@ -355,7 +366,8 @@ const BK = {
   'OP Mainnet': ['Optimism_Sepolia', 'OP_Sepolia', 'Optimism', 'OP_Mainnet'], 'Avalanche': ['Avalanche_Fuji', 'Avalanche'],
   'Polygon PoS': ['Polygon_Amoy_Testnet', 'Polygon_Amoy', 'Polygon', 'Polygon_PoS'], 'Linea': ['Linea_Sepolia', 'Linea'],
   'Unichain': ['Unichain_Sepolia', 'Unichain'], 'Sonic': ['Sonic_Testnet', 'Sonic'], 'World Chain': ['World_Chain_Sepolia', 'WorldChain_Sepolia', 'World_Chain', 'WorldChain'],
-  'Sei': ['Sei_Testnet', 'Sei'], 'Codex': ['Codex_Testnet', 'Codex']
+  'Sei': ['Sei_Testnet', 'Sei'], 'Codex': ['Codex_Testnet', 'Codex'],
+  'HyperEVM': ['HyperEVM'], 'Monad': ['Monad'], 'Plasma': ['Plasma'], 'Ink': ['Ink'], 'X Layer': ['X_Layer'], 'Cronos': ['Cronos'], 'Arc': ['Arc'], 'Injective': ['Injective'], 'XDC': ['XDC'], 'Plume': ['Plume'], 'Morph': ['Morph'], 'Pharos': ['Pharos']
 };
 const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const isSol = n => n === 'Solana';
@@ -456,7 +468,36 @@ $('retry').addEventListener('click', () => { if (lastRun) { $('retry').hidden = 
 $('back').addEventListener('click', () => { $('perr').hidden = true; $('retry').hidden = true; setLog(''); });
 
 /* ---------- swap: LI.FI (REST desde el navegador, sin clave) ---------- */
-const CID = { 'Ethereum': 1, 'Base': 8453, 'Arbitrum': 42161, 'OP Mainnet': 10, 'Avalanche': 43114, 'Polygon PoS': 137, 'Linea': 59144, 'Unichain': 130, 'Sonic': 146, 'World Chain': 480, 'Sei': 1329, 'Codex': 81224, 'Solana': 1151111081099710 };
+const CID = { 'Ethereum': 1, 'Base': 8453, 'Arbitrum': 42161, 'OP Mainnet': 10, 'Avalanche': 43114, 'Polygon PoS': 137, 'Linea': 59144, 'Unichain': 130, 'Sonic': 146, 'World Chain': 480, 'Sei': 1329, 'Codex': 81224, 'Solana': 1151111081099710,
+  'BNB Chain': 56, 'HyperEVM': 999, 'Monad': 143, 'Plasma': 9745, 'Ink': 57073, 'X Layer': 196, 'Cronos': 25, 'Arc': 5042, 'Injective': 1776, 'XDC': 50, 'Plume': 98866, 'Morph': 2818, 'Pharos': 1672, 'Mantle': 5000, 'Gnosis': 100, 'Berachain': 80094, 'Scroll': 534352, 'ZKsync': 324, 'Celo': 42220, 'Abstract': 2741, 'Soneium': 1868, 'MegaETH': 4326, 'Robinhood Chain': 4663 };
+/* Redes añadidas: [RPC público, explorador, moneda nativa]. Datos de Circle Bridge Kit 1.15.2 y @lifi/data-types. Sirve para saldos, gas y para añadir la red a la wallet. */
+const NETX = {
+  'BNB Chain': ['https://bsc-rpc.publicnode.com', 'https://bscscan.com/tx/', 'BNB'],
+  'HyperEVM': ['https://rpc.hyperliquid.xyz/evm', 'https://hyperevmscan.io/tx/', 'HYPE'],
+  'Monad': ['https://rpc.monad.xyz', 'https://monadscan.com/tx/', 'MON'],
+  'Plasma': ['https://rpc.plasma.to', 'https://plasmascan.to/tx/', 'XPL'],
+  'Ink': ['https://rpc-gel.inkonchain.com', 'https://explorer.inkonchain.com/tx/', 'ETH'],
+  'X Layer': ['https://xlayerrpc.okx.com', 'https://www.oklink.com/xlayer/tx/', 'OKB'],
+  'Cronos': ['https://evm.cronos.org', 'https://cronoscan.com/tx/', 'CRO'],
+  'Arc': ['https://rpc.mainnet.arc.io', 'https://explorer.arc.io/tx/', 'USDC'],
+  'Injective': ['https://sentry.evm-rpc.injective.network', 'https://injscan.com/transaction/', 'INJ'],
+  'XDC': ['https://erpc.xinfin.network', 'https://xdcscan.io/tx/', 'XDC'],
+  'Plume': ['https://rpc.plume.org', 'https://explorer.plume.org/tx/', 'PLUME'],
+  'Morph': ['https://rpc.morphl2.io', 'https://explorer.morph.network/tx/', 'ETH'],
+  'Pharos': ['https://rpc.pharos.xyz', 'https://pharos.socialscan.io/tx/', 'PROS'],
+  'Mantle': ['https://mantle-rpc.publicnode.com', 'https://explorer.mantle.xyz/tx/', 'MNT'],
+  'Gnosis': ['https://gnosis-rpc.publicnode.com', 'https://gnosis.blockscout.com/tx/', 'xDAI'],
+  'Berachain': ['https://rpc.berachain.com', 'https://berascan.com/tx/', 'BERA'],
+  'Scroll': ['https://rpc.scroll.io', 'https://scrollscan.com/tx/', 'ETH'],
+  'ZKsync': ['https://mainnet.era.zksync.io', 'https://explorer.zksync.io/tx/', 'ETH'],
+  'Celo': ['https://forno.celo.org', 'https://celoscan.io/tx/', 'CELO'],
+  'Abstract': ['https://api.mainnet.abs.xyz', 'https://abscan.org/tx/', 'ETH'],
+  'Soneium': ['https://rpc.soneium.org', 'https://soneium.blockscout.com/tx/', 'ETH'],
+  'MegaETH': ['https://mainnet.megaeth.com/rpc', 'https://megaeth.blockscout.com/tx/', 'ETH'],
+  'Robinhood Chain': ['https://rpc.mainnet.chain.robinhood.com', 'https://robin.etherscan.io/tx/', 'ETH']
+};
+/* Redes donde el USDC no lo emite Circle (versión puenteada o de terceros) */
+const PEG_USDC = ['BNB Chain', 'Mantle', 'Gnosis', 'Berachain', 'Scroll', 'Abstract', 'Soneium', 'MegaETH', 'Robinhood Chain'];
 const DEC = { USDC: 6, USDT: 6, WBTC: 8 };
 const ORDER = { best: 'RECOMMENDED', fast: 'FASTEST', cheap: 'CHEAPEST' };
 const NATIVE = ['0x0000000000000000000000000000000000000000', '0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee'];
@@ -485,6 +526,8 @@ async function getQuote(p, route, force) {
   const c = SW.cache.get(k); if (!force && c && Date.now() - c.t < 45e3) return c.d;
   let fT = x.fa || x.fs, fDec = x.fd != null ? x.fd : (TOKI[p.fromChain + ':' + x.fs] ? TOKI[p.fromChain + ':' + x.fs].d : (DEC[x.fs] || 18)), tT = x.ta || x.ts;
   if (p.svF) { const ti = await tokenInfo(SOLID, x.fa || x.fs); fT = ti.a; fDec = ti.d; }
+  /* los decimales cambian según la red (USDC y USDT: 6 en Ethereum, 18 en BNB Chain): siempre los que publica LI.FI, nunca supuestos */
+  else if (!x.fa) { const ti = await tokenInfo(p.fromChain, x.fs); if (!ti.a || !(ti.d >= 0)) throw { code: 'err', m: 'token' }; fT = ti.a; fDec = ti.d; }
   if (p.svT && !x.ta) tT = (await tokenInfo(SOLID, x.ts)).a;
   const q = { fromChain: p.fromChain, toChain: p.toChain, fromToken: fT, toToken: tT, fromAmount: toWei(p.raw, fDec), fromAddress: p.svF ? SOLW.pub : acct, order: ORDER[route] };
   if (p.slip) q.slippage = p.slip;
@@ -693,6 +736,7 @@ const HK = 'mer-hist2';
 let HLIST = store.get(HK, []), RH = [], RHT = 0, hFilter = 'all';
 if (!store.get('mer-hist-mig', 0)) { store.get('mer-hist', []).forEach(x => HLIST.push({ id: 'o' + Math.random().toString(36).slice(2, 8), k: 'usdc', a: x.a, s: 'USDC', f: x.f, t: x.t, ts: Date.parse(x.d) || Date.now(), st: 'done', w: '' })); store.set('mer-hist-mig', 1); store.set(HK, HLIST); }
 const EXP = { 1: 'https://etherscan.io/tx/', 8453: 'https://basescan.org/tx/', 42161: 'https://arbiscan.io/tx/', 10: 'https://optimistic.etherscan.io/tx/', 43114: 'https://snowtrace.io/tx/', 137: 'https://polygonscan.com/tx/', 59144: 'https://lineascan.build/tx/', 130: 'https://uniscan.xyz/tx/', 146: 'https://sonicscan.org/tx/', 480: 'https://worldscan.org/tx/' };
+for (const n in NETX) EXP[CID[n]] = NETX[n][1];
 function addHist(e) { e.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 5); e.ts = Date.now(); e.w = (acct || '').toLowerCase(); HLIST.unshift(e); HLIST = HLIST.slice(0, 150); store.set(HK, HLIST); histRender(); return e.id; }
 function updHist(id, patch) { const e = HLIST.find(x => x.id === id); if (e) { Object.assign(e, patch); store.set(HK, HLIST); histRender(); } }
 const hLink = e => e.rl || (e.links && e.links[0] && e.links[0].u) || (e.h ? (e.k === 'usdc' && EXP[e.cid] ? EXP[e.cid] + e.h : 'https://scan.li.fi/tx/' + e.h) : '');
@@ -797,6 +841,10 @@ function buildSteps(d, p, needAp) {
 
 /* Comprobaciones de seguridad sobre la transacción que devuelve LI.FI, antes de firmarla */
 const LIFI_DIAMOND = '0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae', LIFI_STD_CHAINS = [1, 10, 137, 42161, 8453, 43114];
+/* Contrato de LI.FI en cada red añadida (repositorio oficial lifinance/contracts) */
+const LIFI_DIA = { 56: '0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae', 999: '0x0a0758d937d1059c356d4714e57f5df0239bce1a', 143: '0x026f252016a7c47cdef1f05a3fc9e20c92a49c37', 9745: '0x026f252016a7c47cdef1f05a3fc9e20c92a49c37', 57073: '0x864b314d4c5a0399368609581d3e8933a63b9232', 196: '0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae', 25: '0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae', 5042: '0xa4072583658fae592a3506a42431cb6316a8d40b', 1776: '0xecec3970ca674278da8d9b1c484acaf6b20181f5', 50: '0x055d4612ec74ad799c6cb4df72c0ab8dbdbcbafa', 98866: '0x6f5c8bb0c5fe4eceac40ee1c238eab6bbb29761c', 2818: '0xf7ab42d00d2399f8a4fba2f15466be40709fe307', 1672: '0xff70f4a1d11995621854f3692acf286d8acd04b2', 5000: '0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae', 100: '0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae', 80094: '0xf909c4ae16622898b885b89d7f839e0244851c66', 534352: '0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae', 324: '0x341e94069f53234fe6dabef707ad424830525715', 42220: '0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae', 2741: '0x4f8c9056bb8a3616693a76922fa35d53c056e5b3', 1868: '0x864b314d4c5a0399368609581d3e8933a63b9232', 4326: '0x026f252016a7c47cdef1f05a3fc9e20c92a49c37', 4663: '0xb477751b76cf82d00a686a1232f5fcd772414af3' };
+/* margen para la comisión del puente en redes de moneda barata (unidades de la moneda nativa) */
+const LOWV = { 143: 50, 9745: 20, 25: 20, 5042: 2, 1776: 0.5, 50: 50, 98866: 50, 1672: 5, 5000: 2, 100: 2, 80094: 5, 42220: 5 };
 function vetQuote(d, p, from) {
   if (p.svF) return '';
   const t = d.transactionRequest, e = d.estimate || {}, low = x => String(x || '').toLowerCase();
@@ -806,7 +854,8 @@ function vetQuote(d, p, from) {
   try { if (from && from.decimals != null && BigInt(d.action.fromAmount) > BigInt(toWei(p.raw, from.decimals))) return 'amount'; } catch (er) { return 'amount'; }
   if (e.approvalAddress) { if (low(t.to) !== low(e.approvalAddress)) return 'target'; }
   else if (LIFI_STD_CHAINS.includes(Number(p.fromChain)) && low(t.to) !== LIFI_DIAMOND) return 'target';
-  if (NATIVE.includes(low(from && from.address))) { try { const v = BigInt(t.value || 0), a = BigInt(d.action.fromAmount); if (v < a || v > a + a / 20n + 5n * 10n ** 15n) return 'value'; } catch (er) { return 'value'; } }
+  else if (LIFI_DIA[p.fromChain] && low(t.to) !== LIFI_DIA[p.fromChain]) return 'target';
+  if (NATIVE.includes(low(from && from.address))) { try { const v = BigInt(t.value || 0), a = BigInt(d.action.fromAmount); if (v < a || v > a + a / 20n + (LOWV[p.fromChain] ? BigInt(LOWV[p.fromChain] * 1000) * 10n ** 15n : 5n * 10n ** 15n)) return 'value'; } catch (er) { return 'value'; } }
   return '';
 }
 async function swap(steps) {
@@ -898,7 +947,19 @@ const USDC_M = {
   'Avalanche': ['0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E', 'https://api.avax.network/ext/bc/C/rpc'],
   'Polygon PoS': ['0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359', 'https://polygon-bor-rpc.publicnode.com'],
   'Linea': ['0x176211869cA2b568f2A7D4EE941E073a821EE1ff', 'https://rpc.linea.build'],
-  'Unichain': ['0x078D782b760474a361dDA0AF3839290b0EF57AD6', 'https://mainnet.unichain.org']
+  'Unichain': ['0x078D782b760474a361dDA0AF3839290b0EF57AD6', 'https://mainnet.unichain.org'],
+  'HyperEVM': ['0xb88339CB7199b77E23DB6E890353E22632Ba630f', 'https://rpc.hyperliquid.xyz/evm'],
+  'Monad': ['0x754704Bc059F8C67012fEd69BC8A327a5aafb603', 'https://rpc.monad.xyz'],
+  'Plasma': ['0x2d661C89D812261039AF9764eceaAee884f5F67F', 'https://rpc.plasma.to'],
+  'Ink': ['0x2D270e6886d130D724215A266106e6832161EAEd', 'https://rpc-gel.inkonchain.com'],
+  'X Layer': ['0xB6CEceAB302E2E4948951eE7843FC24E92933061', 'https://xlayerrpc.okx.com'],
+  'Cronos': ['0x3D7F2C478aAfdB65542BCB44bCeeC05849999d2D', 'https://evm.cronos.org'],
+  'Arc': ['0x3600000000000000000000000000000000000000', 'https://rpc.mainnet.arc.io'],
+  'Injective': ['0xa00C59fF5a080D2b954d0c75e46E22a0c371235a', 'https://sentry.evm-rpc.injective.network'],
+  'XDC': ['0xfA2958CB79b0491CC627c1557F441eF849Ca8eb1', 'https://erpc.xinfin.network'],
+  'Plume': ['0x222365EF19F7947e5484218551B56bb3965Aa7aF', 'https://rpc.plume.org'],
+  'Morph': ['0xCfb1186F4e93D60E60a8bDd997427D1F33bc372B', 'https://rpc.morphl2.io'],
+  'Pharos': ['0xC879C018dB60520F4355C26eD1a6D572cdAC1815', 'https://rpc.pharos.xyz']
 };
 const USDC_T = {
   'Ethereum': ['0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238', 'https://ethereum-sepolia-rpc.publicnode.com'],
@@ -942,7 +1003,8 @@ function curBal() {
 function setPct(p) {
   if (!UI.isConn()) { connect(); return; }
   const b = curBal(); if (!b) return;
-  let v = b * p; if (p === 1 && FEE_ON) v = v / (1 + CFG.feePct);
+  let v = b * p; if (p === 1 && UI.CHAINS[+$('from').value][0] === 'Arc') v = Math.max(0, v - 0.1); /* en Arc el gas se paga en USDC */
+  if (p === 1 && FEE_ON) v = v / (1 + CFG.feePct);
   v = Math.floor(v * 1e6) / 1e6;
   $('amt').value = v.toFixed(6).replace(/\.?0+$/, '');
   $('amt').dispatchEvent(new Event('input', { bubbles: true }));
@@ -975,6 +1037,7 @@ st3.textContent = '.sbalrow{cursor:pointer;text-decoration:underline dotted;text
 document.head.appendChild(st3);
 const RPC_M = { 'Sonic': 'https://rpc.soniclabs.com', 'Sei': 'https://evm-rpc.sei-apis.com' };
 Object.keys(USDC_M).forEach(n => { RPC_M[n] = USDC_M[n][1]; });
+for (const n in NETX) RPC_M[n] = NETX[n][0];
 const TOKI = store.get('mer-tok', {});
 async function tokenInfo(cid, sym) {
   if (cid === 1151111081099710 && SOLMINT[sym]) return { a: SOLMINT[sym][0], d: SOLMINT[sym][1] };
@@ -993,8 +1056,10 @@ async function fetchSBal(name, sym, key) {
     else if (cid && rpc && acct) {
       const ti = await tokenInfo(cid, sym);
       nat = NATIVE.includes(String(ti.a).toLowerCase());
+      const arcU = cid === 5042 && /^USDC$/i.test(sym);
       const hex = nat ? await rpcCall(rpc, 'eth_getBalance', [acct, 'latest']) : await rpcCall(rpc, 'eth_call', [{ to: ti.a, data: '0x70a08231' + pad(acct) }, 'latest']);
       v = Number(BigInt(hex)) / 10 ** ti.d;
+      if (arcU) nat = true;
     }
   } catch (e) { console.warn('saldo swap', name, sym, e); errM = (e && e.message) || String(e); }
   SBAL[key] = { v, t: Date.now(), p: false, nat, err: v == null ? errM : '' };
@@ -1035,6 +1100,7 @@ function swapExtras(p) {
   const vs = cl.map(c => ({ c, v: MER.tokVer ? MER.tokVer(c.n, c.a) : 'no' })), cust = (vs.find(o => o.v === 'no') || {}).c || null, okl = vs.filter(o => o.v === 'cg').map(o => o.c);
   cu.hidden = !cust; if (cust) cu.textContent = tr('tokCustom', { s: cust.s, a: cust.a.slice(0, 6) + '…' + cust.a.slice(-4), n: cust.n });
   const vp = $('sver'); if (vp) { const sh = !cust && okl.length > 0; vp.classList.toggle('on', sh); if (sh) { vp.querySelector('.vt').textContent = tr('tokVer', { s: okl.map(c => c.s).join(', '), n: okl[0].n }); } }
+  { const pg = $('speg'), n = [[x.fs, x.fc], [x.ts, x.tc]].filter(o => o[0] === 'USDC' && PEG_USDC.includes(o[1])).map(o => o[1]).filter((v, i, l) => l.indexOf(v) === i); if (pg) { pg.hidden = !n.length; pg.textContent = n.length ? tr('pegUsdc', { n: n.join(', ') }) : ''; } }
   if (x.fcx && x.fcx !== x.fc) return tr('tokWrongNet', { n: x.fcx });
   if (x.tcx && x.tcx !== x.tc) return tr('tokWrongNet', { n: x.tcx });
   if (SOL_LIVE) {
@@ -1105,6 +1171,7 @@ function slipSync() {
   const vp = document.createElement('div'); vp.id = 'sver'; vp.setAttribute('role', 'status');
   vp.innerHTML = '<span class="vb"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>CoinGecko</span><span class="vt"></span>';
   $('spath').before(vp);
+  const pg = document.createElement('p'); pg.id = 'speg'; pg.hidden = true; pg.style.cssText = cu.style.cssText; $('spath').before(pg);
   const vs = document.createElement('style');
   vs.textContent = '#sver{display:flex;align-items:center;gap:8px;margin:8px 2px 0;font-size:12.5px;color:var(--muted);max-height:0;opacity:0;overflow:hidden;transform:translateY(-3px);transition:opacity .3s ease,max-height .3s ease,transform .3s ease}#sver.on{max-height:40px;opacity:1;transform:none}#sver .vb{display:inline-flex;align-items:center;gap:6px;flex:none;background:#dcfce7;color:#166534;border-radius:999px;padding:4px 10px 4px 7px;font-size:12.5px;font-weight:500}#sver .vb svg{color:#16a34a}#sver .vt{min-width:0}[data-mode=dark] #sver .vb{background:rgba(22,163,74,.18);color:#86efac}';
   document.head.appendChild(vs);
@@ -1159,13 +1226,13 @@ window.MER.resolveToken = async (selId, addr) => {
 /* ---------- Swap: selector unico (token con insignia de red) y porcentajes discretos ---------- */
 {
   const css = document.createElement('style');
-  css.textContent = '#p-swap .pair{display:none}.mpill{position:relative;flex:none}.mpb{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px;cursor:pointer;font:inherit;color:var(--fg);text-align:left}.mpb:hover,.mpill.open .mpb{border-color:var(--accent)}.mpi{position:relative;width:36px;height:36px;flex:none}.mpi>.dot{width:36px;height:36px}.mpi .bd{position:absolute;right:-5px;bottom:-5px;width:19px;height:19px;border-radius:50%;border:2px solid var(--surface);background:var(--surface);display:grid;place-items:center;overflow:hidden;box-sizing:border-box}.mpi .bd .dot{width:100%;height:100%;box-shadow:none}.mpt{display:flex;flex-direction:column;line-height:1.25;min-width:0;margin-right:15px}.mpt b{font-size:18px;font-weight:700}.mpt small{font-size:11.5px;color:var(--muted);font-weight:400;white-space:nowrap}.mpc{color:var(--muted);font-size:10px}.mpp{position:absolute;top:calc(100% + 10px);right:0;z-index:40;width:340px;max-width:calc(100vw - 48px);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 24px 60px -18px var(--glow),0 10px 30px -10px rgba(0,0,0,.35);animation:pop .14s ease-out;transform-origin:top right;text-align:left}.mpp h4{margin:10px 2px 6px;font-size:12px;font-weight:700;color:var(--muted)}.mnb{display:flex;align-items:center;gap:8px;width:100%;margin:8px 0 2px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:7px 12px 7px 10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.mnb:hover,.mnb[aria-expanded=true]{border-color:var(--accent)}.mnl{font-size:12px;font-weight:700;color:var(--muted)}.mnv{display:flex;align-items:center;gap:8px;margin-left:auto}.mnv .dot{width:22px;height:22px}.mpn{margin:6px 0 4px;display:flex;flex-direction:column;gap:2px;max-height:210px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.mpn .cs-opt .dot{width:24px;height:24px}.mpp .cs-list{max-height:220px}.pcts{gap:16px;margin-top:4px}.pcts button{flex:none;border:0;background:none;color:var(--pct,#111);border-radius:0;padding:2px 0;font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px}.pcts button:hover:not(:disabled){color:var(--accent)}';
+  css.textContent = '#p-swap .pair{display:none}.mpill{position:relative;flex:none}.mpb{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px;cursor:pointer;font:inherit;color:var(--fg);text-align:left}.mpb:hover,.mpill.open .mpb{border-color:var(--accent)}.mpi{position:relative;width:36px;height:36px;flex:none}.mpi>.dot{width:36px;height:36px}.mpi .bd{position:absolute;right:-5px;bottom:-5px;width:19px;height:19px;border-radius:50%;border:2px solid var(--surface);background:var(--surface);display:grid;place-items:center;overflow:hidden;box-sizing:border-box}.mpi .bd .dot{width:100%;height:100%;box-shadow:none}.mpt{display:flex;flex-direction:column;line-height:1.25;min-width:0;margin-right:15px}.mpt b{font-size:18px;font-weight:700}.mpt small{font-size:11.5px;color:var(--muted);font-weight:400;white-space:nowrap}.mpc{color:var(--muted);font-size:10px}.mpp{position:absolute;top:calc(100% + 10px);right:0;z-index:40;width:340px;max-width:calc(100vw - 48px);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 24px 60px -18px var(--glow),0 10px 30px -10px rgba(0,0,0,.35);animation:pop .14s ease-out;transform-origin:top right;text-align:left}.mpp h4{margin:10px 2px 6px;font-size:12px;font-weight:700;color:var(--muted)}.mnb{display:flex;align-items:center;gap:8px;width:100%;margin:8px 0 2px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:7px 12px 7px 10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.mnb:hover,.mnb[aria-expanded=true]{border-color:var(--accent)}.mnl{font-size:12px;font-weight:700;color:var(--muted)}.mnv{display:flex;align-items:center;gap:8px;margin-left:auto}.mnv .dot{width:22px;height:22px}.mpn{margin:6px 0 4px;display:flex;flex-direction:column;gap:2px;max-height:210px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.mpn .cs-opt .dot{width:24px;height:24px}.mpn .mpn-q{position:sticky;top:0;z-index:1;flex:none;margin:0 0 4px}.mpn .cs-opt[hidden]{display:none!important}.mpp .cs-list{max-height:220px}.pcts{gap:16px;margin-top:4px}.pcts button{flex:none;border:0;background:none;color:var(--pct,#111);border-radius:0;padding:2px 0;font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px}.pcts button:hover:not(:disabled){color:var(--accent)}';
   css.textContent += '.cs-bal{margin-left:auto;text-align:right;display:flex;flex-direction:column;line-height:1.25;padding-left:10px;flex:none}.cs-bal b{font-weight:600;font-size:14px}.cs-bal small{color:var(--muted);font-size:12px}.cs-hd{padding:8px 14px 4px;font-size:11.5px;font-weight:700;letter-spacing:0;text-transform:uppercase;color:var(--muted)}';
   document.head.appendChild(css);
   const LF = {}, LFP = {};
   const loadList = cid => LFP[cid] || (LFP[cid] = fetch(CFG.lifiBase + '/tokens?' + new URLSearchParams({ chains: cid })).then(r => r.json()).then(j => { LF[cid] = ((j && j.tokens && j.tokens[cid]) || []).filter(t => t && t.address && t.symbol && t.decimals != null); }).catch(() => { LF[cid] = []; setTimeout(() => { delete LFP[cid]; delete LF[cid]; }, 30000); }));
   /* verificacion de tokens con CoinGecko (contrato publicado con ranking de mercado). CoinMarketCap no se puede usar desde el navegador (exige clave privada y no admite CORS). */
-  const VER = {}, CGP = { 'Ethereum': 'ethereum', 'Base': 'base', 'Arbitrum': 'arbitrum-one', 'OP Mainnet': 'optimistic-ethereum', 'Avalanche': 'avalanche', 'Polygon PoS': 'polygon-pos', 'Linea': 'linea', 'Unichain': 'unichain', 'Sonic': 'sonic', 'World Chain': 'world-chain', 'Sei': 'sei-v2', 'Solana': 'solana' };
+  const VER = {}, CGP = { 'Ethereum': 'ethereum', 'Base': 'base', 'Arbitrum': 'arbitrum-one', 'OP Mainnet': 'optimistic-ethereum', 'Avalanche': 'avalanche', 'Polygon PoS': 'polygon-pos', 'Linea': 'linea', 'Unichain': 'unichain', 'Sonic': 'sonic', 'World Chain': 'world-chain', 'Sei': 'sei-v2', 'Solana': 'solana', 'BNB Chain': 'binance-smart-chain', 'HyperEVM': 'hyperevm', 'Monad': 'monad', 'Plasma': 'plasma', 'Ink': 'ink', 'X Layer': 'x-layer', 'Cronos': 'cronos', 'Arc': 'arc', 'XDC': 'xdc-network', 'Plume': 'plume-network', 'Morph': 'morph-l2', 'Mantle': 'mantle', 'Gnosis': 'xdai', 'Berachain': 'berachain', 'Scroll': 'scroll', 'ZKsync': 'zksync', 'Celo': 'celo', 'Abstract': 'abstract', 'Soneium': 'soneium', 'MegaETH': 'megaeth' };
   async function verRun(cn, addr, k) {
     let st = 'no';
     try {
@@ -1187,7 +1254,7 @@ window.MER.resolveToken = async (selId, addr) => {
   };
 
   /* tokens de la wallet: Multicall3 sobre la lista de LI.FI (solo tokens con precio) */
-  const WALL = {}, MC3 = '0xcA11bde05977b3631167028862bE2a173976CA11';
+  const WALL = {}, MC3 = '0xcA11bde05977b3631167028862bE2a173976CA11', MC3X = { 'ZKsync': '0xF9cda624FBC7e059355ce98a31693d299FACd963', 'Abstract': '0xAa4De41dba0Ca5dCBb288b7cC6b708F3aaC759E7' };
   const w32 = n => BigInt(n).toString(16).padStart(64, '0');
   const encMC = addrs => { const n = addrs.length; let h = '82ad56cb' + w32(32) + w32(n); for (let i = 0; i < n; i++) h += w32(n * 32 + i * 192); for (const a of addrs) h += w32(a) + w32(1) + w32(96) + w32(36) + '70a08231' + pad(acct) + '0'.repeat(56); return h; };
   const decMC = (hex, n) => { const h = String(hex).slice(2), W = i => BigInt('0x' + h.slice(i * 64, i * 64 + 64)), out = []; for (let i = 0; i < n; i++) { const st = 2 + Number(W(2 + i)) / 32, ok = W(st) === 1n, bo = Number(W(st + 1)) / 32, len = Number(W(st + bo)); out.push(ok && len === 32 ? W(st + bo + 1) : 0n); } return out; };
@@ -1224,7 +1291,7 @@ window.MER.resolveToken = async (selId, addr) => {
       await loadList(cid); const cand = (LF[cid] || []).filter(t => t.priceUSD && +t.priceUSD > 0).slice(0, 800), found = [];
       const nat = cand.filter(t => NATIVE.includes(String(t.address).toLowerCase())), erc = cand.filter(t => !NATIVE.includes(String(t.address).toLowerCase())), chunks = [];
       for (let i = 0; i < erc.length; i += 200) chunks.push(erc.slice(i, i + 200));
-      await Promise.all(chunks.map(async ch => { try { const b = decMC(await rpcCall(rpc, 'eth_call', [{ to: MC3, data: '0x' + encMC(ch.map(t => t.address)) }, 'latest']), ch.length); ch.forEach((t, i) => { if (b[i] > 0n) found.push([t, b[i]]); }); } catch (e) { console.warn('multicall', cn, e); } }));
+      await Promise.all(chunks.map(async ch => { try { const b = decMC(await rpcCall(rpc, 'eth_call', [{ to: MC3X[cn] || MC3, data: '0x' + encMC(ch.map(t => t.address)) }, 'latest']), ch.length); ch.forEach((t, i) => { if (b[i] > 0n) found.push([t, b[i]]); }); } catch (e) { console.warn('multicall', cn, e); } }));
       if (nat[0]) { try { const v = BigInt(await rpcCall(rpc, 'eth_getBalance', [me, 'latest'])); if (v > 0n) found.push([nat[0], v]); } catch (e) { } }
       const items = found.map(([t, raw]) => { const bal = Number(raw) / 10 ** t.decimals; return { t, bal, usd: bal * +t.priceUSD }; }).filter(x => x.usd >= 0.01).sort((a, b) => b.usd - a.usd);
       if (acct === me) WALL[key] = { t: Date.now(), items, p: null };
@@ -1232,6 +1299,11 @@ window.MER.resolveToken = async (selId, addr) => {
     })().catch(() => { WALL[key] = { t: Date.now(), items: [], p: null }; return []; });
     return ent.p;
   }
+  /* un token base solo se ofrece en una red si LI.FI lo tiene allí (con la lista aún sin cargar, se muestra) */
+  const SYMS = {};
+  const baseOn = (s, cn) => { if (s === 'SOL' && !isSol(cn)) return false; const L = LF[CID[cn]]; if (!L || !L.length || isSol(cn)) return true; const S = SYMS[cn] && SYMS[cn].n === L.length ? SYMS[cn].s : (SYMS[cn] = { n: L.length, s: new Set(L.map(t => t.symbol)) }).s; return S.has(s); };
+  /* si el token elegido no existe en la red nueva, pasa a la moneda nativa de esa red */
+  const fixTok = async (cn, selC, selT, done) => { if (isSol(cn) || !NETX[cn]) return; const cid = CID[cn]; await loadList(cid); const cur = UI.TOKENS[+selT.value]; if (UI.CHAINS[+selC.value][0] !== cn || !cur || (cur[6] ? cur[6] === cn : baseOn(cur[0], cn))) return; const nt = (LF[cid] || []).find(t => NATIVE.includes(String(t.address).toLowerCase())); if (!nt) return; const b = UI.TOKENS.findIndex(t => !t[6] && t[0] === nt.symbol); let i = b; if (b < 0) { const e = lfEntry(nt, cn); i = addTokEntry(e); if (i < 0) i = UI.TOKENS.findIndex(y => y[4] && y[4].toLowerCase() === e[4].toLowerCase() && y[6] === cn); UI.refreshTok(); } if (i >= 0) { selT.value = i; selT.dispatchEvent(new Event('change')); done(); } };
   const lfEntry = (t, cn) => [String(t.symbol).slice(0, 12), '', parseInt(String(t.address).slice(2, 5), 16) % 360 || 0, 't', t.address, t.decimals, cn, /^https:\/\//.test(t.logoURI || '') ? t.logoURI : ''];
   const SIDES = { f: ['sfc', 'sft'], t: ['stc', 'stt'] }, pills = {};
   const closeAll = () => { Object.values(pills).forEach(p => p.close()); };
@@ -1253,6 +1325,12 @@ window.MER.resolveToken = async (selId, addr) => {
       const raw = q.value.trim(), ql = raw.toLowerCase(), cn = UI.CHAINS[+selC.value][0], isA = isTokAddr(raw, cn);
       wrap.querySelector('.mnl').textContent = tr('mpNet'); { const v = wrap.querySelector('.mnv'); v.innerHTML = ''; const d0 = document.createElement('span'); d0.className = 'dot'; UI.dotStyle(d0, UI.CHAINS[+selC.value]); v.appendChild(d0); v.appendChild(document.createTextNode(cn)); } wrap.querySelector('.hT').textContent = tr('mpTok'); q.placeholder = UI.t('searchTok');
       nets.innerHTML = '';
+      /* buscador de redes dentro del desplegable */
+      const nq = document.createElement('input'); nq.className = 'cs-search mpn-q'; nq.name = 'mp-net-search-' + k; nq.autocomplete = 'off'; nq.spellcheck = false; nq.placeholder = UI.t('searchPh'); nq.setAttribute('aria-label', UI.t('searchPh'));
+      const nf = () => { const v = nq.value.trim().toLowerCase(), al = { 'BNB Chain': 'bsc binance smart chain', 'OP Mainnet': 'optimism', 'Polygon PoS': 'matic', 'World Chain': 'worldcoin', 'HyperEVM': 'hyperliquid', 'Gnosis': 'xdai' }; let any = 0; nets.querySelectorAll('.cs-opt').forEach(o => { const n = o.querySelector('.cs-on').textContent, ok = !v || (n + ' ' + (al[n] || '')).toLowerCase().includes(v); o.hidden = !ok; if (ok) any++; }); nn.hidden = any > 0; };
+      const nn = document.createElement('div'); nn.className = 'cs-none'; nn.hidden = true; nn.textContent = UI.t('noRes');
+      nq.addEventListener('input', nf); nq.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const o = nets.querySelector('.cs-opt:not([hidden])'); if (o) o.click(); } else if (e.key === 'Escape') { e.preventDefault(); nb.click(); nb.focus(); } });
+      nets.append(nq, nn);
       UI.CHAINS.forEach((c, i) => {
         if (UI.offN(c[0], 's')) return;
         const o = document.createElement('div'); o.className = 'cs-opt'; o.setAttribute('role', 'option'); o.setAttribute('aria-selected', String(i === +selC.value));
@@ -1260,7 +1338,7 @@ window.MER.resolveToken = async (selId, addr) => {
         const nm = document.createElement('span'); nm.className = 'cs-on'; nm.textContent = c[0];
         const ck = document.createElement('span'); ck.className = 'cs-ck'; ck.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
         o.append(d, nm, ck); o.addEventListener('mousedown', e => e.preventDefault());
-        o.addEventListener('click', () => { selC.value = i; fire(selC); paint(); nets.hidden = true; nb.setAttribute('aria-expanded', 'false'); render(); });
+        o.addEventListener('click', () => { selC.value = i; fire(selC); paint(); nets.hidden = true; nb.setAttribute('aria-expanded', 'false'); render(); fixTok(c[0], selC, selT, () => { paint(); if (!pop.hidden) render(); }); });
         nets.appendChild(o);
       });
       list.innerHTML = ''; let n = 0;
@@ -1272,7 +1350,7 @@ window.MER.resolveToken = async (selId, addr) => {
         let its = wl ? wl.items : []; if (ql) its = its.filter(x => String(x.t.symbol).toLowerCase().indexOf(ql) >= 0 || String(x.t.name || '').toLowerCase().indexOf(ql) >= 0);
         if (its.length) {
           const hd = document.createElement('div'); hd.className = 'cs-hd'; hd.textContent = tr('wtYour'); list.appendChild(hd);
-          const baseSyms = new Set(UI.TOKENS.filter(t => !t[6]).map(t => t[0]));
+          const baseSyms = new Set(UI.TOKENS.filter(t => !t[6] && baseOn(t[0], cn)).map(t => t[0]));
           its.forEach(x => {
             const t = x.t, e = lfEntry(t, cn), isB = baseSyms.has(String(t.symbol).slice(0, 12)); n++;
             WSK.add(isB ? 'b:' + e[0] : 'a:' + String(t.address).toLowerCase());
@@ -1293,7 +1371,7 @@ window.MER.resolveToken = async (selId, addr) => {
         }
       }
       UI.TOKENS.forEach((t, i) => {
-        if (UI.offN(t[0], 's')) return; if (t[6] && t[6] !== cn) return; if (WSK.has(t[6] ? 'a:' + String(t[4]).toLowerCase() : 'b:' + t[0])) return; if (ql && !isA && t[0].toLowerCase().indexOf(ql) < 0) return; n++;
+        if (UI.offN(t[0], 's')) return; if (t[6] && t[6] !== cn) return; if (!t[6] && !baseOn(t[0], cn)) return; if (WSK.has(t[6] ? 'a:' + String(t[4]).toLowerCase() : 'b:' + t[0])) return; if (ql && !isA && t[0].toLowerCase().indexOf(ql) < 0) return; n++;
         const o = document.createElement('div'); o.className = 'cs-opt'; o.setAttribute('role', 'option'); o.setAttribute('aria-selected', String(i === +selT.value));
         const d = document.createElement('span'); d.className = 'dot'; UI.dotStyle(d, t);
         const nm = document.createElement('span'); nm.className = 'cs-on'; nm.textContent = t[0] + (t[6] ? '  ·  ' + t[4].slice(0, 6) + '…' + t[4].slice(-4) : '');
@@ -1307,12 +1385,13 @@ window.MER.resolveToken = async (selId, addr) => {
         const L = LF[cnum];
         if (!L) { const o = document.createElement('div'); o.className = 'cs-none'; o.textContent = tr('tokList'); list.appendChild(o); n++; loadList(cnum).then(() => { if (!pop.hidden && UI.CHAINS[+selC.value][0] === cn) render(); }); }
         else {
-          const baseS = new Set(UI.TOKENS.filter(t => !t[6]).map(t => t[0])), have = new Set(UI.TOKENS.filter(t => t[6] === cn).map(t => String(t[4]).toLowerCase()));
+          const baseS = new Set(UI.TOKENS.filter(t => !t[6] && baseOn(t[0], cn)).map(t => t[0])), have = new Set(UI.TOKENS.filter(t => t[6] === cn).map(t => String(t[4]).toLowerCase()));
           let arr = L.filter(t => !baseS.has(t.symbol) && !have.has(String(t.address).toLowerCase()) && !WSK.has('a:' + String(t.address).toLowerCase()));
           if (ql) {
             const sc = t => { const y = String(t.symbol).toLowerCase(), m = String(t.name || '').toLowerCase(); return y === ql ? 0 : y.startsWith(ql) ? 1 : y.includes(ql) ? 2 : m.startsWith(ql) ? 3 : m.includes(ql) ? 4 : 9; };
             arr = arr.map(t => [sc(t), t]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).map(x => x[1]);
           } else arr = arr.filter(t => t.logoURI && t.priceUSD).concat(arr.filter(t => !(t.logoURI && t.priceUSD)));
+          if (!ql) { const ix = arr.findIndex(t => NATIVE.includes(String(t.address).toLowerCase())); if (ix > 0) arr.unshift(arr.splice(ix, 1)[0]); }
           const tot = arr.length; arr = arr.slice(0, 100); n += arr.length;
           arr.forEach(t => {
             const e = lfEntry(t, cn), o = document.createElement('div'); o.className = 'cs-opt'; o.setAttribute('role', 'option');
@@ -1341,7 +1420,7 @@ window.MER.resolveToken = async (selId, addr) => {
     const close = back => { if (pop.hidden) return; pop.hidden = true; wrap.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); if (back) btn.focus(); };
     btn.addEventListener('click', e => { e.stopPropagation(); pop.hidden ? open() : close(); });
     pop.addEventListener('click', e => e.stopPropagation());
-    nb.addEventListener('click', () => { nets.hidden = !nets.hidden; nb.setAttribute('aria-expanded', String(!nets.hidden)); });
+    nb.addEventListener('click', () => { nets.hidden = !nets.hidden; nb.setAttribute('aria-expanded', String(!nets.hidden));  if (!nets.hidden) { const i = nets.querySelector('.mpn-q'); if (i) { i.value = ''; i.dispatchEvent(new Event('input')); if (matchMedia('(hover:hover)').matches) i.focus({ preventScroll: true }); } } });
     q.addEventListener('input', render);
     q.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); close(true); } else if (e.key === 'Enter') { e.preventDefault(); const os = list.querySelectorAll('.cs-opt'), o = isTokAddr(q.value.trim(), UI.CHAINS[+selC.value][0]) ? os[os.length - 1] : os[0]; if (o) o.click(); } });
     pills[k] = { close, paint };

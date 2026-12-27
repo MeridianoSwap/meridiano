@@ -1,8 +1,8 @@
 # Meridiano Swap
 
-> Independent, non-custodial interface for moving native USDC between 13 networks with Circle CCTP, for swapping and bridging other tokens through LI.FI routes, and for placing limit orders (EVM networks) settled by CoW Protocol. Users sign every transaction in their own wallet; Meridiano never holds funds. Not affiliated with Circle or LI.FI.
+> Independent, non-custodial interface for moving native USDC between 25 networks with Circle CCTP, for swapping and bridging other tokens through LI.FI routes, and for placing limit orders (EVM networks) settled by CoW Protocol. Users sign every transaction in their own wallet; Meridiano never holds funds. Not affiliated with Circle or LI.FI.
 
-Meridiano burns USDC on the source network and mints native USDC on the destination (no wrapped tokens). Networks: Ethereum, Solana, Base, Arbitrum, OP Mainnet, Avalanche, Polygon PoS, Linea, Unichain, Sonic, World Chain, Sei, Codex. The interface is available in 14 languages. Nothing here is financial advice; transfers on mainnet involve real funds and risk.
+Meridiano burns USDC on the source network and mints native USDC on the destination (no wrapped tokens). Networks: Ethereum, Solana, Base, Arbitrum, OP Mainnet, Avalanche, Polygon PoS, Linea, Unichain, Sonic, World Chain, Sei, Codex, HyperEVM, Monad, Plasma, Ink, X Layer, Cronos, Arc, Injective, XDC, Plume, Morph, Pharos. Swap-only networks: BNB Chain, Mantle, Gnosis, Berachain, Scroll, ZKsync, Celo, Abstract, Soneium, MegaETH, Robinhood Chain. The interface is available in 14 languages. Nothing here is financial advice; transfers on mainnet involve real funds and risk.
 
 ## App
 - [Meridiano Swap](https://meridianoswap.com/): bridge, swap, limit orders, find a transfer by burn transaction hash, and history.
@@ -16,7 +16,7 @@ Meridiano burns USDC on the source network and mints native USDC on the destinat
 
 ## Guides (English)
 - [How a USDC CCTP bridge works](https://meridianoswap.com/guides/how-usdc-cctp-bridge-works/): CCTP moves native USDC between blockchains by burning it on one network and minting it on another. How each step works, Standard vs Fast, and what can go wrong.
-- [How to bridge USDC between chains](https://meridianoswap.com/guides/bridge-usdc-between-chains/): Step by step: connect your wallet, pick networks, choose Standard or Fast, review every cost and sign. Native USDC on 13 networks, no wrapped tokens.
+- [How to bridge USDC between chains](https://meridianoswap.com/guides/bridge-usdc-between-chains/): Step by step: connect your wallet, pick networks, choose Standard or Fast, review every cost and sign. Native USDC on 25 networks, no wrapped tokens.
 - [Native vs wrapped USDC](https://meridianoswap.com/guides/native-vs-wrapped-usdc/): Native USDC is issued by Circle on each network; wrapped USDC is a bridge-backed copy. The difference, the risks and how to tell which one you hold.
 - [CCTP Standard vs Fast: which one to choose](https://meridianoswap.com/guides/cctp-standard-vs-fast/): Standard waits for source-network confirmations (currently no protocol fee); Fast gets Circle’s attestation sooner for a fee. How to choose.
 - [Closed the tab mid-transfer? How to finish a CCTP transfer](https://meridianoswap.com/guides/recover-stuck-cctp-transfer/): If you closed the page after burning USDC, your funds are not lost. Find the burn transaction hash and finish the mint on the destination network.
@@ -33,7 +33,7 @@ Meridiano burns USDC on the source network and mints native USDC on the destinat
 
 ## Guías (Español)
 - [Cómo funciona un puente USDC con CCTP](https://meridianoswap.com/es/guias/como-funciona-un-puente-cctp/): CCTP mueve USDC nativo entre blockchains quemándolo en una red y emitiéndolo en otra. Cada paso, Estándar vs Rápida y qué puede salir mal.
-- [Cómo enviar USDC entre redes](https://meridianoswap.com/es/guias/enviar-usdc-entre-redes/): Paso a paso: conecta tu wallet, elige redes, escoge Estándar o Rápida, revisa cada coste y firma. USDC nativo en 13 redes, sin tokens envueltos.
+- [Cómo enviar USDC entre redes](https://meridianoswap.com/es/guias/enviar-usdc-entre-redes/): Paso a paso: conecta tu wallet, elige redes, escoge Estándar o Rápida, revisa cada coste y firma. USDC nativo en 25 redes, sin tokens envueltos.
 - [USDC nativo vs envuelto](https://meridianoswap.com/es/guias/usdc-nativo-vs-envuelto/): El USDC nativo lo emite Circle en cada red; el envuelto es una copia respaldada por un puente. Diferencias, riesgos y cómo saber cuál tienes.
 - [CCTP Estándar vs Rápida: cuál elegir](https://meridianoswap.com/es/guias/cctp-estandar-vs-rapida/): Estándar espera las confirmaciones de la red de origen (hoy sin comisión de protocolo); Rápida obtiene antes la atestación de Circle por una comisión. Cómo elegir.
 - [¿Cerraste la pestaña a mitad? Cómo terminar una transferencia CCTP](https://meridianoswap.com/es/guias/recuperar-transferencia-cctp/): Si cerraste la página tras quemar USDC, no has perdido los fondos. Localiza el hash de la quema y termina la emisión en la red de destino.
