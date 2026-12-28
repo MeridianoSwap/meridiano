@@ -214,9 +214,12 @@ html[data-theme=dark] #p-limit .lm-wrap[data-chart=on] .lm-chart{box-shadow:none
 
 /* tarjeta unica: mismos anchos y bordes que Swap */
 #p-limit .lm-blk,#p-limit .lm-ord,#p-limit .lm-wrap[data-chart=on] .lm-chart{border-color:color-mix(in srgb,var(--fg) 14%,transparent)}
-#p-limit .lm-caprow{height:30px;align-items:center;padding:0 4px}
+/* "via CoW Protocol" y "Chart" van fuera, encima de la tarjeta */
+main.stage.lm-on #bridgeCard.card{overflow:visible!important}
+#p-limit .lm-caprow{position:absolute;left:0;right:0;top:-32px;height:28px;align-items:center;padding:0 14px}
 #p-limit .lm-caprow .lm-tg,#p-limit .lm-caprow .lm-pw{margin-bottom:0}
-@media(min-width:1000px){#p-limit .lm-wrap{grid-template-columns:minmax(0,1fr) 514px!important;margin-right:0!important}}
+@media(max-width:999px){main.stage.lm-on #bridgeCard.card{margin-top:30px!important}}
+@media(min-width:1000px){#p-limit .lm-wrap{grid-template-columns:minmax(0,1fr) 514px!important;margin-right:0!important}#p-limit .lm-chart{grid-row:1 / span 3!important}}
 `;
 export function initLimit(ctx){
 var sty=document.createElement('style');sty.id='lm-css';sty.textContent=CSS;document.head.appendChild(sty);
