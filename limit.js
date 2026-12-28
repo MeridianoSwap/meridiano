@@ -214,12 +214,25 @@ html[data-theme=dark] #p-limit .lm-wrap[data-chart=on] .lm-chart{box-shadow:none
 
 /* tarjeta unica: mismos anchos y bordes que Swap */
 #p-limit .lm-blk,#p-limit .lm-ord,#p-limit .lm-wrap[data-chart=on] .lm-chart{border-color:color-mix(in srgb,var(--fg) 14%,transparent)}
-/* "via CoW Protocol" y "Chart" van fuera, encima de la tarjeta */
+/* "via CoW Protocol" va fuera, encima de la tarjeta */
 main.stage.lm-on #bridgeCard.card{overflow:visible!important}
 #p-limit .lm-caprow{position:absolute;left:0;right:0;top:-32px;height:28px;align-items:center;padding:0 14px}
-#p-limit .lm-caprow .lm-tg,#p-limit .lm-caprow .lm-pw{margin-bottom:0}
-@media(max-width:999px){main.stage.lm-on #bridgeCard.card{margin-top:30px!important}}
-@media(min-width:1000px){#p-limit .lm-wrap{grid-template-columns:minmax(0,1fr) 514px!important;margin-right:0!important}#p-limit .lm-chart{grid-row:1 / span 3!important}}
+#p-limit .lm-caprow .lm-pw{margin-bottom:0}
+/* grafico siempre abierto; "Your orders" debajo, con la altura del bloque Expiry */
+#p-limit .lm-form{display:contents}
+#p-limit .lm-wrap .lm-chart,#p-limit .lm-wrap .lm-ord{margin:0!important}
+@media(max-width:999px){main.stage.lm-on #bridgeCard.card{margin-top:30px!important;max-width:540px!important}
+#p-limit .lm-wrap{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;margin-right:0!important}
+#p-limit .lm-wrap .lm-chart{order:1}#p-limit .lm-wrap .lm-ord{order:2}
+#p-limit .lm-wrap .lm-ci{position:static;min-width:0}}
+@media(min-width:1000px){main.stage.lm-on{max-width:1100px!important}main.stage.lm-on #bridgeCard.card{max-width:1090px!important}
+#p-limit .lm-wrap{display:grid!important;grid-template-columns:minmax(0,1fr) 514px!important;grid-template-rows:none!important;column-gap:12px!important;row-gap:8px!important;margin-right:0!important}
+#p-limit .lm-form>*{grid-column:2}
+#p-limit .lm-wrap .lm-chart{grid-column:1;grid-row:1 / span 3!important;align-self:stretch}
+#p-limit .lm-wrap .lm-ci{position:absolute;inset:16px;min-width:0}
+#p-limit .lm-wrap .lc-box{flex:1 1 auto;height:auto;min-height:150px}
+#p-limit .lm-wrap .lm-sumcard{grid-row:4}
+#p-limit .lm-wrap .lm-ord{grid-column:1;grid-row:4;align-self:stretch;contain:size;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}}
 `;
 export function initLimit(ctx){
 var sty=document.createElement('style');sty.id='lm-css';sty.textContent=CSS;document.head.appendChild(sty);
@@ -229,16 +242,15 @@ if(!T||!P)return;
 var tb=document.createElement('button');tb.setAttribute('role','tab');tb.setAttribute('aria-selected','false');tb.dataset.tab='limit';tb.id='t-limit';tb.type='button';tb.textContent='Limit';
 T.after(tb);
 var pane=document.createElement('div');pane.className='pane';pane.id='p-limit';pane.setAttribute('role','tabpanel');pane.setAttribute('aria-labelledby','t-limit');pane.hidden=true;
-var ICON='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 8-9"/><path d="M3 21h18"/></svg>';
 pane.innerHTML=''
-+'<div class="lm-wrap" id="lmWrap" data-chart="off" data-cv="u">'
-+ '<section class="lm-chart" id="lmChart" aria-label="Price chart" inert><div class="lm-ci">'
++'<div class="lm-wrap" id="lmWrap" data-chart="on" data-cv="u">'
++ '<section class="lm-chart" id="lmChart" aria-label="Price chart"><div class="lm-ci">'
 +  '<div class="lc-h"><div><div class="lc-pair" id="lcPair"></div><div class="lc-px"><b id="lcPx"></b><span class="lc-ch" id="lcCh"></span></div></div><div class="lc-tf" id="lcTf" role="group" aria-label="Time range"></div></div>'
 +  '<div class="lc-box" id="lcBox"><svg id="lcSvg" role="img" aria-label="Price chart"></svg><div class="lc-tip" id="lcTip"></div></div>'
 +  '<div class="lc-st"><div>High<b id="lcHi">—</b></div><div>Low<b id="lcLo">—</b></div><div>Your limit<b id="lcLm">—</b></div></div>'
 +  '<div class="lc-ft">Click the chart to set your limit price there. Prices: CoW Protocol · history: CoinGecko.</div>'
 + '</div></section>'
-+ '<div class="lm-form"><div class="lm-caprow"><span class="lm-pw" id="lmCap"></span><button class="lm-tg" id="lmTg" type="button" aria-pressed="false">'+ICON+'Chart</button></div>'
++ '<div class="lm-form"><div class="lm-caprow"><span class="lm-pw" id="lmCap"></span></div>'
 +  '<div class="lm-blk"><div class="lm-lab"><span>Sell</span><span id="lmBal"></span></div><div class="lm-row2"><div class="mpill" id="lmSellP"></div><input class="lm-amt" id="lmAmt" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-label="Amount to sell"></div></div>'
 +  '<div class="lm-blk"><div class="lm-lab"><span>Limit price: 1 <b id="lmS1"></b> =</span><button class="lk" id="lmUse" type="button">Market <b id="lmMkt"></b></button></div>'
 +   '<div class="lm-field"><input id="lmPrice" inputmode="decimal" autocomplete="off" aria-label="Limit price"><span class="u" id="lmPU"></span></div>'
@@ -540,8 +552,6 @@ async function place(){
 $('lmAmt').oninput=function(){$('lmWarn').dataset.err='';upd();schedMarket()};$('lmPrice').oninput=function(){$('lmWarn').dataset.err='';st.pct=-1;chips();upd()};
 $('lmUse').onclick=function(){st.pct=0;setPrice(mkt());chips();upd()};
 $('lmCta').onclick=function(){if(st.busy)return;if(!ctx.getAcct()){ctx.connect();return}place()};
-function chartOn(on){var w=$('lmWrap'),c=$('lmChart'),sv=$('lcSvg');var D={a:.28,b:.28,c:.45,d:.75,e:.55};stage.style.setProperty('--lmdelay',on?'0s':(D[w.dataset.cv]||0)+'s');if(sv){sv.classList.remove('lc-out');if(!on&&w.dataset.chart==='on'&&w.dataset.cv==='d'){sv.classList.remove('lc-in');void sv.getBoundingClientRect();sv.classList.add('lc-out')}}w.dataset.chart=on?'on':'off';$('lmTg').setAttribute('aria-pressed',on);stage.classList.toggle('lm-nochart',!on);if(c){if(on)c.removeAttribute('inert');else c.setAttribute('inert','')}if(on){draw()}}
-$('lmTg').onclick=function(){chartOn($('lmWrap').dataset.chart==='off')};
 var tabs=document.querySelectorAll('.tabs button');
 tabs.forEach(function(b){b.addEventListener('click',function(){var on=b.dataset.tab==='limit';
  if(on){tabs.forEach(function(x){x.setAttribute('aria-selected',x===b)});document.querySelectorAll('.card .pane').forEach(function(p){p.hidden=(p.id!=='p-limit')});stage.classList.add('lm-on');setTimeout(draw,420);openTab()}
@@ -554,7 +564,6 @@ function openTab(){
  if(!st.loaded){st.loaded=true;refreshMarket();series();loadBal();loadOrders();loadLists().then(function(){if(ctx.getAcct())loadBal()})}
  clearInterval(pollT);pollT=setInterval(function(){if(pane.hidden){clearInterval(pollT);return}refreshMarket();loadOrders()},30000)}
 setInterval(function(){var a=ctx.getAcct()||'';if(a!==lastAcct){lastAcct=a;if(st.loaded){loadBal();loadOrders()}upd();list()}},1500);
-chartOn(false);
 
 ;(function(){
 var TB={"EX": {"Chart": "lmChart", "Price chart": "lmPriceChart", "Time range": "lmTimeRange", "High": "lmHigh", "Low": "lmLow", "Your limit": "lmYourLimit", "Click the chart to set your limit price there. Prices: CoW Protocol · history: CoinGecko.": "lmClickChart", "Sell": "lmSell", "Buy": "lmBuy", "Amount to sell": "lmAmtAria", "Limit price: 1": "lmLimitPrice1", "Market": "lmMarket", "Limit price": "lmPriceAria", "Price shortcuts": "lmShortcuts", "You receive when filled": "lmRecvWhen", "Expiry": "lmExpiry", "Market price": "lmMarketPrice", "Meridiano fee": "lmFee", "Network fee": "lmNetFee", "Included in the fill": "lmIncluded", "You receive at least": "lmAtLeast", "Place limit order": "lmPlace", "Your orders": "lmYourOrders", "Orders are signed with your wallet and filled by CoW Protocol solvers when the market reaches your price or better. A fill can happen a little after the price is touched. You can cancel at any time. To sell ETH, wrap it to WETH first.": "lmNote", "Get started": "lmConnect", "1 day": "lm1d", "1 week": "lm1w", "1 month": "lm1m", "1 year": "lm1y", "Max": "lmMax", "At market price": "lmAtMkt", "No orders yet.": "lmNoOrders", "Connect your wallet to see your orders.": "lmConnOrders", "Open": "lmOpen", "Filled": "lmFilled", "Cancelled": "lmCancelled", "Expired": "lmExpired", "expired": "lmExpiredL", "Cancel": "lmCancel", "Cancelling…": "lmCancelling", "Cancelled in your wallet.": "lmCancelledW", "Confirm network in wallet…": "lmConfirmNet", "Sign the order in wallet…": "lmSign", "Sending order…": "lmSending", "Order placed. It fills when the market reaches your price, and you can cancel it below at any time.": "lmPlaced", "Amount too small.": "lmTooSmall", "Amount is higher than your balance.": "lmTooHigh", "Enter an amount and a price.": "lmEnter", "This price is below the market: the order can fill right away at the market price.": "lmBelow", "No price available for this pair right now. Try another pair or amount.": "lmNoPrice", "Something went wrong.": "lmWrong", "You cancelled in your wallet. Nothing was sent.": "lmYouCancelled", "Chart unavailable right now": "lmChartUnavail", "Loading chart…": "lmLoadingChart", "Search name or paste address": "lmSearch", "Search token": "lmSearchTok", "No tokens found": "lmNoTokens", "Looking up token…": "lmLooking", "Token not found on this network": "lmTokNF", "Network": "lmNetwork", "Limit": "lmLimitTab", "via": "lmVia"}, "PA": [["^Meridiano fee \\((.+) %\\)$", "lmFeeP", ["a"]], ["^Balance (.+) (\\S+) ·$", "lmBalance", ["a", "b"]], ["^([+\\-]?[\\d.,]+)% vs market$", "lmVs", ["a"]], ["^Sell (\\S+) (\\S+) for (\\S+)$", "lmOrderRow", ["a", "b", "c"]], ["^(.+?) · at (\\S+) (\\S+) · (.+)$", "lmAtRow", ["a", "b", "c", "d"]], ["^(\\d+) days left$", "lmLeftD", ["a"]], ["^(\\d+) hours left$", "lmLeftH", ["a"]], ["^(\\d+) min left$", "lmLeftM", ["a"]], ["^Could not cancel: (.*)$", "lmCouldNot", ["a"]], ["^Approve (.+) in wallet…$", "lmApprove", ["a"]], ["^Order rejected \\((\\d+)\\)$", "lmRejected", ["a"]], ["^on (.+)$", "lmOn", ["a"]]]};
