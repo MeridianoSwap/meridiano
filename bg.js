@@ -64,12 +64,24 @@ function collide(dt){
   for(i=0;i<n;i++){a=coins[i];if(!a.sharp||a.fz>.5)continue;sp=Math.sqrt(a.vx*a.vx+a.vy*a.vy);
     if(sp<.01){a.vx=a.sp0*Math.cos(a.ph);a.vy=a.sp0*Math.sin(a.ph);continue}f=1+(a.sp0/sp-1)*k;if(sp*f>a.sp0*1.6)f=a.sp0*1.6/sp;a.vx*=f;a.vy*=f}
 }
+/* the headline is a no-go zone: coins bounce off it, and any coin that would still end up behind it (while scrolling) fades out */
+var hRg=null,hz=null;
+function titleRect(){var h=document.querySelector('main.stage h1');if(!h||!h.firstChild)return null;if(!hRg)hRg=document.createRange();hRg.selectNodeContents(h);var r=hRg.getBoundingClientRect();
+  if(!(r.width>0&&r.height>0)||r.bottom<-150)return null;return {left:r.left-6,right:r.right+6,top:r.top+r.height*.08,bottom:r.bottom-r.height*.02}}
+/* signed distance and outward normal from the zone to a point in screen coordinates */
+function zoneDist(x,y){var px=Math.max(hz.left,Math.min(hz.right,x)),py=Math.max(hz.top,Math.min(hz.bottom,y)),dx=x-px,dy=y-py,d=Math.sqrt(dx*dx+dy*dy);
+  if(d>0)return [d,dx/d,dy/d];
+  var a=y-hz.top,b=hz.bottom-y,l=x-hz.left,r=hz.right-x,m=Math.min(a,b,l,r);return m===a?[-a,0,-1]:m===b?[-b,0,1]:m===l?[-l,-1,0]:[-r,1,0]}
+function halo(c){return LAY[c.L].b*1.2*(1-c.act)}
+function keepOut(c,hard){if(!hz)return false;var z=zoneDist(c.x,c.y+(c.po||0)),ov=c.er+halo(c)+9-z[0];if(ov<=0)return false;
+  var q=hard?ov+.2:Math.min(ov*.2,5);c.x+=z[1]*q;c.y+=z[2]*q;
+  var vn=c.vx*z[1]+c.vy*z[2];if(vn<0){c.vx-=2*vn*z[1];c.vy-=2*vn*z[2]}return true}
 function relax(){
   var n=coins.length,it,i,j,a,b,dx,dy,d,rr,ov,nx,ny,moved;
   for(it=0;it<120;it++){moved=false;
     for(i=0;i<n;i++){a=coins[i];for(j=i+1;j<n;j++){b=coins[j];dx=b.x-a.x;dy=b.y-a.y;rr=a.er+b.er;if(dx*dx+dy*dy>=rr*rr)continue;
       d=Math.sqrt(dx*dx+dy*dy)||.01;nx=dx/d;ny=dy/d;ov=(rr-d)*.5+.2;a.x-=nx*ov;a.y-=ny*ov;b.x+=nx*ov;b.y+=ny*ov;moved=true}}
-    for(i=0;i<n;i++){a=coins[i];a.x=Math.max(a.er,Math.min(W-a.er,a.x));a.y=Math.max(a.er,Math.min(H-a.er,a.y))}
+    for(i=0;i<n;i++){a=coins[i];a.x=Math.max(a.er,Math.min(W-a.er,a.x));a.y=Math.max(a.er,Math.min(H-a.er,a.y));if(keepOut(a,true))moved=true}
     if(!moved)break}
 }
 function build(){
@@ -81,7 +93,7 @@ function build(){
   data.forEach(function(d,i){var q=cells[i%cells.length],o=old[d.id],ang=rnd()*6.283,sp=3+rnd()*6,L=layerOf(d.r),K=LAY[L];
     coins.push({d:d,x:(q[0]+.15+rnd()*.7)*cell,y:(q[1]+.15+rnd()*.7)*cell,L:L,s:(20+Math.max(0,(100-d.r))/100*12)*K.z,vx:Math.cos(ang)*sp*K.v,vy:Math.sin(ang)*sp*K.v,
       rot:(rnd()-.5)*.4,rs:(rnd()-.5)*.2,ph:rnd()*6.28,er:0,sp0:0,sharp:o?o.sharp:null,soft:o?o.soft:null,act:0,fz:0,rings:[],lr:-1e9})});
-  coins.forEach(function(c){c.er=c.s/2+3;c.sp0=Math.sqrt(c.vx*c.vx+c.vy*c.vy)});relax();
+  coins.forEach(function(c){c.er=c.s/2+3;c.sp0=Math.sqrt(c.vx*c.vx+c.vy*c.vy);c.po=-sy()*PAR[c.L]});hz=titleRect();relax();
   coins.sort(function(a,b){return a.L-b.L});
   coins.forEach(function(c){if(c.sharp)return;
     if(!imgOf(c.d)){c.sharp=glyph(c.d.s,c.d.id);c.soft=blur(c.sharp,c);return}
@@ -126,18 +138,21 @@ function frame(t){
   var dt=Math.min(.05,(t-last)/1000||0);last=t;var d=dark(),dm=d?1.2:1,best=null,bd=1e9,k,c,dx,dy,dist;
   if(!reduce)collide(dt);
   cx.clearRect(0,0,W,H);
-  for(k=0;k<coins.length;k++){coins[k].po=-S*PAR[coins[k].L]}
+  hz=titleRect();
+  for(k=0;k<coins.length;k++){c=coins[k];c.po=-S*PAR[c.L];if(!reduce)keepOut(c,false);c.kf=hz?Math.max(0,Math.min(1,(zoneDist(c.x,c.y+c.po)[0]-c.er+3-halo(c))/8)):1}
   var mr=mainRect();if(mr&&mx>=mr.left&&mx<=mr.right&&my>=mr.top&&my<=mr.bottom)mx=my=-9999;
-  for(k=0;k<coins.length;k++){c=coins[k];if(!c.sharp||fs<.15)continue;
+  for(k=0;k<coins.length;k++){c=coins[k];if(!c.sharp||fs<.15||c.kf<.3)continue;
     if(mr&&c.x>mr.left&&c.x<mr.right&&c.y+c.po>mr.top&&c.y+c.po<mr.bottom)continue;
     dx=c.x-mx;dy=c.y+c.po-my;dist=Math.sqrt(dx*dx+dy*dy);var hit=c.s*.62+10;if(dist<hit&&dist<bd){bd=dist;best=c}}
   if(best!==active){active=best;setTip(active)}
   /* ripple rings (under the coins): thin lines that leave the hovered coin's edge and fade out */
   var ink=d?'196,174,255':'150,115,255'; /* lilac */
+  cx.save();if(hz){cx.beginPath();cx.rect(0,0,W,H);cx.rect(hz.left,hz.top,hz.right-hz.left,hz.bottom-hz.top);cx.clip('evenodd')}
   for(k=0;k<coins.length;k++){c=coins[k];if(!c.rings.length)continue;
     for(var q=c.rings.length-1;q>=0;q--){var g=c.rings[q],u=(t-g.t)/RING_MS;if(u<0)continue;if(u>=1){c.rings.splice(q,1);continue}
       var eo=1-(1-u)*(1-u),al=RING_A*Math.pow(1-u,1.6)*Math.min(1,u/.1);
       cx.beginPath();cx.arc(c.x,c.y+c.po,g.r+2+RING_R*eo,0,6.2832);cx.lineWidth=.9*(1-u*.45);cx.strokeStyle='rgba('+ink+','+(al*fs).toFixed(3)+')';cx.stroke()}}
+  cx.restore();
   for(k=0;k<coins.length;k++){c=coins[k];if(!c.sharp)continue;
     var isA=c===active;c.act+=((isA?1:0)-c.act)*.2;c.fz+=((isA?1:0)-c.fz)*.25;
     if(!reduce){var f=1-c.fz;c.x+=c.vx*dt*f;c.y+=c.vy*dt*f;c.rot+=c.rs*dt*f;var m=c.s*2;
@@ -146,8 +161,8 @@ function frame(t){
     var e=c.act,base=c.s*(1+p*.35),T=Math.max(c.s*1.35,Math.min(76,c.s*2.7)),cap=c.nat?Math.max(c.s,c.nat/dpr):1e9,T=Math.min(T,cap),sz=base+(T-base)*e;c.er=(c.s+(T-c.s)*e)/2+3;var _=0,tilt=(Math.sin(t/2400+c.ph)*.08+c.rot)*(1-e);
     if(isA&&!reduce&&e>.85&&t-c.lr>RING_GAP){c.lr=t;c.rings.push({t:t,r:T/2},{t:t+RING_PAIR,r:T/2})}
     cx.save();if(e>.97){tilt=0;cx.translate(Math.round(c.x*dpr)/dpr,Math.round((c.y+c.po)*dpr)/dpr);sz=Math.round(sz*dpr)/dpr}else{cx.translate(c.x,c.y+c.po);cx.rotate(tilt)}
-    var pp=Math.max(p,e);cx.globalAlpha=LAY[c.L].a*dm*(1-pp*.95)*fs;cx.drawImage(c.soft,-sz*2,-sz*2,sz*4,sz*4);
-    if(pp>.01){cx.globalAlpha=Math.min(1,pp*(.55+.6*e))*fs;
+    var pp=Math.max(p,e);cx.globalAlpha=LAY[c.L].a*dm*(1-pp*.95)*fs*c.kf;cx.drawImage(c.soft,-sz*2,-sz*2,sz*4,sz*4);
+    if(pp>.01){cx.globalAlpha=Math.min(1,pp*(.55+.6*e))*fs*c.kf;
       cx.shadowColor=d?'rgba(150,120,255,.55)':'rgba(70,40,170,.35)';cx.shadowBlur=12*pp;cx.shadowOffsetY=3*pp;cx.drawImage(c.sharp,-sz/2,-sz/2,sz,sz)}
     cx.restore();
     if(isA){var tw=tip.offsetWidth||196,th=tip.offsetHeight||150,P=place(c,tw,th,sz/2+10);tip.style.left=P[0].toFixed(0)+'px';tip.style.top=P[1].toFixed(0)+'px'}}
