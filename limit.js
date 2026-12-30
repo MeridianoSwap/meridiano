@@ -20,17 +20,10 @@ main.stage,main.stage #bridgeCard.card{transition:max-width .4s cubic-bezier(.2,
 #p-limit .lm-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;gap:12px;min-height:40px}
 #p-limit .lm-top .l{display:flex;align-items:center;gap:10px;min-width:0}
 #p-limit .lm-top .lm-tg{margin-left:auto}
-#p-limit .lm-caprow{height:34px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:0 0 0 4px}
-#p-limit .lm-caprow .lm-tg{height:auto;margin-left:auto;padding:0;border:0!important;border-radius:0;background:none!important;box-shadow:none!important;line-height:1;display:inline-flex;align-items:center;gap:7px;color:var(--fg);margin-bottom:-2px}
-#p-limit .lm-caprow .lm-tg:hover{color:var(--accent)}
-#p-limit .lm-caprow .lm-tg[aria-pressed=true]{color:var(--accent)}
-#p-limit .lm-pw{font-size:12px;color:var(--muted);white-space:nowrap}
-#p-limit .lm-caprow .lm-pw{line-height:1;padding-bottom:0;margin-bottom:-1px}
 @media(min-width:1180px){#p-limit .lm-chart{margin-top:42px}}
 #p-limit .lm-sumcard{gap:12px}
 #p-limit .lm-sumcard .lm-expr{padding:0}
 #p-limit .lm-sumcard .sum{padding:0}
-#p-limit .lm-pw b{font-weight:600;color:var(--fg)}
 #p-limit .lm-sel{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background-color:var(--surface);border-radius:12px;height:40px;padding:0 34px 0 14px;font:inherit;font-weight:600;font-size:15px;color:var(--fg);cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 17px,calc(100% - 13px) 17px;background-size:5px 5px;background-repeat:no-repeat;transition:border-color .15s}
 #p-limit .lm-sel:hover{border-color:var(--muted)}
 #p-limit .lm-tg{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:border-color .15s,background .15s}
@@ -103,7 +96,7 @@ main.stage,main.stage #bridgeCard.card{transition:max-width .4s cubic-bezier(.2,
 #p-limit .lc-ft{font-size:11.5px;color:var(--muted);line-height:1.4}
 @media(max-width:1179px){#p-limit .lc-box{height:220px}#p-limit .lc-h{flex-direction:column;gap:10px}}
 @media(max-width:560px){#p-limit .lm-row2 .mpp{width:calc(100vw - 88px);max-width:none}}
-@media(max-width:420px){#p-limit .lm-amt{font-size:24px}#p-limit .lc-px b{font-size:24px}#p-limit .lm-pw{display:block}}
+@media(max-width:420px){#p-limit .lm-amt{font-size:24px}#p-limit .lc-px b{font-size:24px}}
 /* ---- white panels over the page background ---- */
 #p-limit .sum{background:transparent!important;border:0!important;box-shadow:none!important}
 #p-limit .lm-blk,#p-limit .lm-chart,#p-limit .lm-ord{background:var(--surface);border:1px solid var(--line);box-shadow:0 1px 2px rgba(41,35,59,.04),0 12px 28px -20px rgba(41,35,59,.28)}
@@ -214,15 +207,12 @@ html[data-theme=dark] #p-limit .lm-wrap[data-chart=on] .lm-chart{box-shadow:none
 
 /* tarjeta unica: mismos anchos y bordes que Swap */
 #p-limit .lm-blk,#p-limit .lm-ord,#p-limit .lm-wrap[data-chart=on] .lm-chart{border-color:color-mix(in srgb,var(--fg) 14%,transparent)}
-/* "via CoW Protocol" va fuera, encima de la tarjeta */
 main.stage.lm-on #bridgeCard.card{overflow:visible!important}
-#p-limit .lm-caprow{position:absolute;left:0;right:0;top:-32px;height:28px;align-items:center;padding:0 14px}
-#p-limit .lm-caprow .lm-pw{margin-bottom:0}
 /* grafico siempre abierto; "Your orders" debajo, hasta el final del boton */
 #p-limit .lm-foot{display:flex;flex-direction:column;gap:8px;min-width:0}#p-limit .lm-foot>*{margin-top:0!important;margin-bottom:0!important}
 #p-limit .lm-form{display:contents}
 #p-limit .lm-wrap .lm-chart,#p-limit .lm-wrap .lm-ord{margin:0!important}
-@media(max-width:999px){main.stage.lm-on #bridgeCard.card{margin-top:30px!important;max-width:540px!important}
+@media(max-width:999px){main.stage.lm-on #bridgeCard.card{max-width:540px!important}
 #p-limit .lm-wrap{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;margin-right:0!important}
 #p-limit .lm-wrap .lm-chart{order:1}#p-limit .lm-wrap .lm-ord{order:2}
 #p-limit .lm-wrap .lm-ci{position:static;min-width:0}}
@@ -252,7 +242,7 @@ pane.innerHTML=''
 +  '<div class="lc-st"><div>High<b id="lcHi">—</b></div><div>Low<b id="lcLo">—</b></div><div>Your limit<b id="lcLm">—</b></div></div>'
 +  '<div class="lc-ft">Click the chart to set your limit price there. Prices: CoW Protocol · history: CoinGecko.</div>'
 + '</div></section>'
-+ '<div class="lm-form"><div class="lm-caprow"><span class="lm-pw" id="lmCap"></span></div>'
++ '<div class="lm-form">'
 +  '<div class="lm-blk"><div class="lm-lab"><span>Sell</span><span id="lmBal"></span></div><div class="lm-row2"><div class="mpill" id="lmSellP"></div><input class="lm-amt" id="lmAmt" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-label="Amount to sell"></div></div>'
 +  '<div class="lm-blk"><div class="lm-lab"><span>Limit price: 1 <b id="lmS1"></b> =</span><button class="lk" id="lmUse" type="button">Market <b id="lmMkt"></b></button></div>'
 +   '<div class="lm-field"><input id="lmPrice" inputmode="decimal" autocomplete="off" aria-label="Limit price"><span class="u" id="lmPU"></span></div>'
@@ -463,7 +453,7 @@ function lim(){return parseFloat($('lmPrice').value)}
 function upd(){
  var m=mkt(),p=lim(),a=parseFloat($('lmAmt').value)||0,acct=ctx.getAcct(),bps=ctx.isExempt(acct)?0:FEEBPS;
  $('lmS1').textContent=st.sell;$('lmMkt').textContent=isFinite(m)?fmt(m)+' '+st.buy:(st.mq==='load'?'…':'—');$('lmPU').textContent=st.buy;
- $('lmCap').innerHTML='via <b>CoW Protocol</b>';
+
  var bal=BAL[st.sell];$('lmBal').innerHTML=acct?('Balance '+(bal==null?'…':fmt(bal))+' '+esc(st.sell)+' · <button class="lk" id="lmMax" type="button"><b>Max</b></button>'):'';
  var mx=$('lmMax');if(mx)mx.onclick=function(){if(bal!=null){$('lmAmt').value=String(bal);upd();schedMarket()}};
  var d=isFinite(m)&&m>0?(p/m-1)*100:NaN,de=$('lmDelta');
